@@ -8,6 +8,12 @@
 
   const TOPIC_MAP = Object.fromEntries(window.EP_TOPICS.map(t => [t.id, t]));
   const QUESTION_MAP = Object.fromEntries(window.EP_QUESTIONS.map(q => [q.id, q]));
+  const NOTE_MAP = Object.fromEntries((window.EP_NOTES || []).map(n => [n.id, n]));
+
+  function getNoteForQuestion(qId) {
+    const secId = window.EP_QUESTION_NOTE_MAP && window.EP_QUESTION_NOTE_MAP[qId];
+    return secId ? NOTE_MAP[secId] : null;
+  }
 
   // ==================== PERSISTENT STATE ====================
   function loadStore() {
@@ -343,6 +349,9 @@
           <button class="btn" id="startVisualOnlyBtn" type="button">
             Только вопросы со схемами (22)
           </button>
+          <button class="btn" id="openNotesFromHomeBtn" type="button">
+            Конспект-шпаргалка
+          </button>
         </div>
         <div class="action-group">
           <label class="chip-toggle">
@@ -394,6 +403,10 @@
         timed: false,
         instantFeedback: true
       });
+    });
+
+    document.getElementById('openNotesFromHomeBtn')?.addEventListener('click', () => {
+      openNotesModal(null);
     });
 
     document.getElementById('practiceMistakesBtn')?.addEventListener('click', () => {
@@ -697,6 +710,24 @@
       `
       : '';
 
+    const noteSec = session.mode === 'training' ? getNoteForQuestion(q.id) : null;
+    const noteLinkHtml = noteSec
+      ? `
+        <button class="note-ref-link" id="openQuestionNoteBtn" data-note-id="${noteSec.id}" type="button">
+          <span class="note-ref-left">
+            <span class="note-ref-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span class="note-ref-meta">
+              <span class="note-ref-label">Раздел в конспекте • ${esc(noteSec.ref)}</span>
+              <span class="note-ref-title">${esc(noteSec.title)}</span>
+            </span>
+          </span>
+          <span class="note-ref-cta">Открыть →</span>
+        </button>
+      `
+      : '';
+
     const isLast = session.index === session.items.length - 1;
     const allAnswered = answeredCount === session.items.length;
 
@@ -747,6 +778,7 @@
         ${optionsHtml}
         ${multiSubmitHtml}
         ${explanationHtml}
+        ${noteLinkHtml}
 
         <div class="quiz-footer">
           <button class="btn" id="prevQBtn" type="button" ${session.index === 0 ? 'disabled' : ''}>← Назад</button>
@@ -873,6 +905,9 @@
           render();
         });
       });
+      document.querySelectorAll('[data-note-id]').forEach(btn => {
+        btn.addEventListener('click', () => openNotesModal(btn.dataset.noteId));
+      });
       return;
     }
 
@@ -922,6 +957,11 @@
       openZoomModal(q.question, window.EP_DIAGRAMS[q.diagram]);
     });
 
+    document.getElementById('openQuestionNoteBtn')?.addEventListener('click', e => {
+      const noteId = e.currentTarget.dataset.noteId;
+      openNotesModal(noteId);
+    });
+
     // Keep active tile visible in scrollable strip
     const activeTile = document.querySelector('.pdd-tile.current');
     if (activeTile && session.items.length > 24) {
@@ -963,6 +1003,10 @@
           const diag = it.q.diagram && window.EP_DIAGRAMS[it.q.diagram]
             ? `<div class="diagram-box" style="margin:10px 0;padding:10px;">${window.EP_DIAGRAMS[it.q.diagram]}</div>`
             : '';
+          const rNote = getNoteForQuestion(it.q.id);
+          const rNoteBtn = rNote
+            ? `<button class="review-note-btn" data-note-id="${rNote.id}" type="button">Конспект: ${esc(rNote.title)} →</button>`
+            : '';
 
           return `
             <div class="review-item ${it.isCorrect ? 'ok' : ''}">
@@ -971,6 +1015,7 @@
               ${!it.isCorrect ? `<div class="review-ans">Ваш ответ: <span class="bad">${esc(userAnsText)}</span></div>` : ''}
               <div class="review-ans">Правильный ответ: <span class="ok">${esc(corrAnsText)}</span></div>
               <p class="review-exp">${esc(it.q.explanation)}</p>
+              ${rNoteBtn}
             </div>
           `;
         }).join('')
@@ -1089,6 +1134,70 @@
     document.getElementById('zoomModal').classList.add('hidden');
   }
 
+  // ==================== NOTES / CHEAT SHEET MODAL ====================
+  let notesRendered = false;
+  function ensureNotesRendered() {
+    if (notesRendered || !window.EP_NOTES) return;
+    const toc = document.getElementById('notesToc');
+    const body = document.getElementById('notesBody');
+
+    toc.innerHTML = window.EP_NOTES.map(n => `
+      <button class="notes-toc-btn" data-toc-id="${n.id}" type="button">${esc(n.title)}</button>
+    `).join('');
+
+    body.innerHTML = window.EP_NOTES.map(n => `
+      <section class="note-section" id="note-${n.id}" data-note-sec="${n.id}">
+        <div class="note-sec-head">
+          <div>
+            <span class="note-sec-chapter">${esc(n.chapter)}</span>
+            <h3 class="note-sec-title">${esc(n.title)}</h3>
+          </div>
+          <span class="note-sec-ref">${esc(n.ref)}</span>
+        </div>
+        <div class="note-sec-content">${n.html}</div>
+      </section>
+    `).join('');
+
+    toc.querySelectorAll('.notes-toc-btn').forEach(btn => {
+      btn.addEventListener('click', () => scrollToNoteSection(btn.dataset.tocId));
+    });
+    notesRendered = true;
+  }
+
+  function scrollToNoteSection(sectionId) {
+    document.querySelectorAll('.note-section.focused').forEach(el => el.classList.remove('focused'));
+    document.querySelectorAll('.notes-toc-btn.active').forEach(el => el.classList.remove('active'));
+    if (!sectionId) return;
+    const sec = document.getElementById(`note-${sectionId}`);
+    const tocBtn = document.querySelector(`.notes-toc-btn[data-toc-id="${sectionId}"]`);
+    if (tocBtn) {
+      tocBtn.classList.add('active');
+      tocBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    if (sec) {
+      sec.classList.add('focused');
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function openNotesModal(sectionId = null) {
+    ensureNotesRendered();
+    document.getElementById('notesModal').classList.remove('hidden');
+    requestAnimationFrame(() => {
+      if (sectionId) {
+        scrollToNoteSection(sectionId);
+      } else {
+        document.querySelectorAll('.note-section.focused').forEach(el => el.classList.remove('focused'));
+        document.querySelectorAll('.notes-toc-btn.active').forEach(el => el.classList.remove('active'));
+        document.getElementById('notesBody').scrollTop = 0;
+      }
+    });
+  }
+
+  function closeNotesModal() {
+    document.getElementById('notesModal').classList.add('hidden');
+  }
+
   // ==================== GLOBAL EVENTS ====================
   document.querySelectorAll('.mode-tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1114,6 +1223,12 @@
     applyTheme();
   });
 
+  document.getElementById('notesOpenBtn').addEventListener('click', () => openNotesModal(null));
+  document.getElementById('notesCloseBtn').addEventListener('click', closeNotesModal);
+  document.getElementById('notesModal').addEventListener('click', e => {
+    if (e.target.id === 'notesModal') closeNotesModal();
+  });
+
   document.getElementById('searchOpenBtn').addEventListener('click', openSearchModal);
   document.getElementById('searchCloseBtn').addEventListener('click', closeSearchModal);
   document.getElementById('searchModal').addEventListener('click', e => {
@@ -1137,13 +1252,15 @@
 
     const searchOpen = !document.getElementById('searchModal').classList.contains('hidden');
     const zoomOpen = !document.getElementById('zoomModal').classList.contains('hidden');
+    const notesOpen = !document.getElementById('notesModal').classList.contains('hidden');
     if (e.key === 'Escape') {
       if (zoomOpen) closeZoomModal();
+      else if (notesOpen) closeNotesModal();
       else if (searchOpen) closeSearchModal();
       return;
     }
 
-    if (searchOpen || zoomOpen || !session || session.finished) return;
+    if (searchOpen || zoomOpen || notesOpen || !session || session.finished) return;
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
 
     const item = session.items[session.index];
