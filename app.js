@@ -1164,19 +1164,24 @@
     notesRendered = true;
   }
 
-  function scrollToNoteSection(sectionId) {
+  function scrollToNoteSection(sectionId, instant = false) {
     document.querySelectorAll('.note-section.focused').forEach(el => el.classList.remove('focused'));
     document.querySelectorAll('.notes-toc-btn.active').forEach(el => el.classList.remove('active'));
     if (!sectionId) return;
     const sec = document.getElementById(`note-${sectionId}`);
     const tocBtn = document.querySelector(`.notes-toc-btn[data-toc-id="${sectionId}"]`);
-    if (tocBtn) {
+    const toc = document.getElementById('notesToc');
+    const body = document.getElementById('notesBody');
+    const behavior = instant ? 'instant' : 'smooth';
+    if (tocBtn && toc) {
       tocBtn.classList.add('active');
-      tocBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      const targetLeft = tocBtn.offsetLeft - (toc.clientWidth - tocBtn.offsetWidth) / 2;
+      toc.scrollTo({ left: Math.max(0, targetLeft), behavior });
     }
-    if (sec) {
+    if (sec && body) {
       sec.classList.add('focused');
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const targetTop = sec.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 12;
+      body.scrollTo({ top: Math.max(0, targetTop), behavior });
     }
   }
 
@@ -1185,7 +1190,7 @@
     document.getElementById('notesModal').classList.remove('hidden');
     requestAnimationFrame(() => {
       if (sectionId) {
-        scrollToNoteSection(sectionId);
+        scrollToNoteSection(sectionId, true);
       } else {
         document.querySelectorAll('.note-section.focused').forEach(el => el.classList.remove('focused'));
         document.querySelectorAll('.notes-toc-btn.active').forEach(el => el.classList.remove('active'));

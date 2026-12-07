@@ -1510,6 +1510,10 @@ button:focus-visible, input:focus-visible {
   flex-direction: column;
 }
 
+.notes-modal .modal-header {
+  flex-shrink: 0;
+}
+
 .notes-modal-sub {
   margin: 2px 0 0;
   font-size: 12px;
@@ -1517,11 +1521,13 @@ button:focus-visible, input:focus-visible {
 }
 
 .notes-toc {
+  flex-shrink: 0;
   padding: 10px 18px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-subtle);
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   overflow-x: auto;
   gap: 6px;
   scrollbar-width: thin;
@@ -1533,7 +1539,8 @@ button:focus-visible, input:focus-visible {
   color: var(--text-muted);
   font-size: 12px;
   font-weight: 600;
-  padding: 5px 10px;
+  padding: 6px 11px;
+  line-height: 1.2;
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1548,12 +1555,13 @@ button:focus-visible, input:focus-visible {
 }
 
 .notes-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 16px 20px 24px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  scroll-behavior: smooth;
 }
 
 .note-section {
