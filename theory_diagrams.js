@@ -543,5 +543,78 @@ window.EP_THEORY_DIAGRAMS = {
         <text x="98" y="176" text-anchor="middle" font-size="10.5" fill="var(--text-muted, #475569)">Макс. h₂₁ = β + 1 (но K_U ≈ 1)</text>
       </g>
     </svg>
+  `,
+
+  // 10. Формы тока транзистора в классах усиления A, AB, B, C и D (ШИМ)
+  amp_classes_waveforms: `
+    <svg viewBox="0 0 640 240" class="ep-svg" role="img" aria-label="Формы выходного тока и напряжения в классах усиления A, AB, B, C и D">
+      <text x="320" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Форма тока транзистора i_К(t) в режимах A, AB, B, C и ключевого напряжения в классе D</text>
+
+      <!-- Class A -->
+      <g transform="translate(12,32)">
+        <rect x="0" y="0" width="116" height="194" rx="8" fill="var(--surface-subtle, #f1f5fd)" stroke="var(--border, #e2e8f0)"/>
+        <text x="58" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--success, #059669)">Класс A</text>
+        <text x="58" y="35" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">θ = 180° (360°)</text>
+        <line x1="12" y1="126" x2="104" y2="126" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="12" y1="88" x2="104" y2="88" stroke="var(--success, #059669)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="14" y="84" font-size="9" fill="var(--success, #059669)">I_К0</text>
+        <path d="M 14 88 Q 28 52 42 88 T 70 88 T 98 88" fill="none" stroke="var(--success, #059669)" stroke-width="2.4"/>
+        <text x="58" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">КПД ≤ 25–50%</text>
+        <text x="58" y="164" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Ток течёт всегда</text>
+        <text x="58" y="179" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Мин. искажения</text>
+      </g>
+
+      <!-- Class AB -->
+      <g transform="translate(137,32)">
+        <rect x="0" y="0" width="116" height="194" rx="8" fill="var(--surface-subtle, #f1f5fd)" stroke="var(--border, #e2e8f0)"/>
+        <text x="58" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--warning, #d97706)">Класс AB</text>
+        <text x="58" y="35" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">90° &lt; θ &lt; 180°</text>
+        <line x1="12" y1="126" x2="104" y2="126" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="12" y1="112" x2="104" y2="112" stroke="var(--warning, #d97706)" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M 14 112 Q 28 56 44 126 L 64 126 Q 80 56 96 126" fill="none" stroke="var(--warning, #d97706)" stroke-width="2.4"/>
+        <text x="58" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">КПД ~50–70%</text>
+        <text x="58" y="164" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Малый ток покоя</text>
+        <text x="58" y="179" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Без «ступеньки»</text>
+      </g>
+
+      <!-- Class B -->
+      <g transform="translate(262,32)">
+        <rect x="0" y="0" width="116" height="194" rx="8" fill="var(--surface-subtle, #f1f5fd)" stroke="var(--primary-border, #bfdbfe)"/>
+        <text x="58" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--primary, #2563eb)">Класс B</text>
+        <text x="58" y="35" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">θ = 90° (180°)</text>
+        <line x1="12" y1="126" x2="104" y2="126" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M 14 126 Q 28 56 42 126 L 68 126 Q 82 56 96 126" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.4"/>
+        <text x="58" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">КПД ≤ 78,5%</text>
+        <text x="58" y="164" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">I_К0 = 0 (отсечка)</text>
+        <text x="58" y="179" text-anchor="middle" font-size="9.5" fill="var(--danger, #dc2626)">Есть «ступенька»</text>
+      </g>
+
+      <!-- Class C -->
+      <g transform="translate(387,32)">
+        <rect x="0" y="0" width="116" height="194" rx="8" fill="var(--surface-subtle, #f1f5fd)" stroke="var(--border, #e2e8f0)"/>
+        <text x="58" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--danger, #dc2626)">Класс C</text>
+        <text x="58" y="35" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">θ &lt; 90°</text>
+        <line x1="12" y1="126" x2="104" y2="126" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M 14 126 L 24 126 Q 31 58 38 126 L 74 126 Q 81 58 88 126 L 102 126" fill="none" stroke="var(--danger, #dc2626)" stroke-width="2.4"/>
+        <text x="58" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">КПД 85–90%</text>
+        <text x="58" y="164" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Узкие импульсы</text>
+        <text x="58" y="179" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Нужен LC-контур</text>
+      </g>
+
+      <!-- Class D (PWM) -->
+      <g transform="translate(512,32)">
+        <rect x="0" y="0" width="116" height="194" rx="8" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary, #2563eb)" stroke-width="1.5"/>
+        <text x="58" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--primary, #2563eb)">Класс D</text>
+        <text x="58" y="35" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">Ключевой (ШИМ)</text>
+        <line x1="12" y1="126" x2="104" y2="126" stroke="currentColor" stroke-width="1.2"/>
+        <!-- PWM pulses -->
+        <path d="M 14 126 L 14 66 L 22 66 L 22 126 L 30 126 L 30 66 L 46 66 L 46 126 L 54 126 L 54 66 L 74 66 L 74 126 L 84 126 L 84 66 L 92 66 L 92 126 L 102 126" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2"/>
+        <!-- Filtered sine overlay -->
+        <path d="M 14 112 Q 56 62 102 112" fill="none" stroke="var(--success, #059669)" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <text x="58" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">КПД 90–95%+</text>
+        <text x="58" y="164" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">ON/OFF + ФНЧ</text>
+        <text x="58" y="179" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Почти не греется</text>
+      </g>
+    </svg>
   `
 };
