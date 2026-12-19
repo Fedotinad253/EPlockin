@@ -43,9 +43,20 @@
   height: 100%;
   padding: 0 20px;
   display: flex;
+  flex-wrap: nowrap !important;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+
+.th-mode-tabs {
+  order: 0 !important;
+  width: auto !important;
+  flex-shrink: 0;
+}
+
+.th-mode-tabs .mode-tab {
+  flex: 0 0 auto;
 }
 
 .th-topbar-left {
@@ -902,6 +913,23 @@
 
   .th-back-to-top {
     display: none !important;
+  }
+}
+
+/* ==================== HALF-SCREEN / TABLET TOPBAR FIT (<= 880px) ==================== */
+@media (max-width: 880px) {
+  .th-topbar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .th-topbar .brand-text small {
+    display: none;
+  }
+
+  .th-mode-tabs .mode-tab {
+    padding: 7px 10px;
+    font-size: 13px;
   }
 }
 
