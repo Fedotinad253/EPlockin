@@ -1903,7 +1903,7 @@ button:focus-visible, input:focus-visible {
   background: var(--surface-diagram);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px 16px 28px;
+  padding: 14px 16px 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1918,17 +1918,20 @@ button:focus-visible, input:focus-visible {
 
 .problem-diagram-box .ep-svg {
   width: 100%;
-  max-height: 250px;
+  max-width: 100%;
+  max-height: 260px;
   height: auto;
   display: block;
 }
 
 .problem-diagram-box .diagram-zoom-hint {
   position: absolute;
-  right: 12px;
+  top: auto;
+  right: 10px;
   bottom: 7px;
   font-size: 11px;
   color: var(--text-soft);
+  pointer-events: none;
 }
 
 .problem-formulas-details {

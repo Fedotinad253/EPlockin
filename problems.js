@@ -100,7 +100,7 @@
         <!-- Axes in III quadrant (origin top-right of plot) -->
         <line x1="595" y1="54" x2="380" y2="54" stroke="currentColor" stroke-width="1.8" marker-end="url(#prob-arr)"/>
         <line x1="595" y1="54" x2="595" y2="228" stroke="currentColor" stroke-width="1.8" marker-end="url(#prob-arr)"/>
-        <text x="372" y="45" font-size="12" font-style="italic" fill="currentColor">−U</text>
+        <text x="366" y="70" font-size="12" font-style="italic" fill="currentColor">−U</text>
         <text x="604" y="226" font-size="12" font-style="italic" fill="currentColor">−I<tspan dy="3" font-size="9">ст</tspan></text>
 
         <!-- Zener reverse breakdown curve -->
@@ -116,7 +116,7 @@
         <!-- Load line -->
         <line x1="418" y1="54" x2="595" y2="212" stroke="var(--primary, #2563eb)" stroke-width="2"/>
         <circle cx="473" cy="103" r="4.5" fill="var(--primary, #2563eb)"/>
-        <text x="412" y="45" text-anchor="middle" font-size="10" fill="var(--primary, #2563eb)">E·R<tspan dy="2" font-size="8">н</tspan><tspan dy="-2">/(R+R</tspan><tspan dy="2" font-size="8">н</tspan><tspan dy="-2">)</tspan></text>
+        <text x="424" y="44" text-anchor="middle" font-size="10" fill="var(--primary, #2563eb)">E·R<tspan dy="2" font-size="8">н</tspan><tspan dy="-2">/(R+R</tspan><tspan dy="2" font-size="8">н</tspan><tspan dy="-2">)</tspan></text>
         <text x="556" y="220" text-anchor="end" font-size="11" fill="var(--primary, #2563eb)">E / R</text>
         <text x="456" y="128" text-anchor="end" font-size="11" font-weight="600" fill="var(--primary, #2563eb)">U<tspan dy="2" font-size="8">ст</tspan></text>
       </svg>
