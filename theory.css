@@ -919,7 +919,7 @@
 /* ==================== HALF-SCREEN / TABLET TOPBAR FIT (<= 880px) ==================== */
 @media (max-width: 880px) {
   .th-topbar-inner {
-    padding: 0 14px;
+    padding: 0 14px !important;
     gap: 10px;
   }
 
