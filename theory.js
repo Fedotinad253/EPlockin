@@ -26,7 +26,18 @@
     }
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
+      const base = {
+        theme: 'light',
+        shuffleOptions: true,
+        instantFeedbackExam: true,
+        randomTimer: true,
+        progress: {},
+        bookmarks: [],
+        tickets: {},
+        randomHistory: [],
+        problemsSolved: {}
+      };
+      const parsed = raw ? Object.assign(base, JSON.parse(raw)) : base;
       parsed.theme = theme;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
     } catch (_) {}

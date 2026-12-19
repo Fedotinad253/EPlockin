@@ -20,11 +20,7 @@
 
   // ==================== PERSISTENT STATE ====================
   function loadStore() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (_) {}
-    return {
+    const defaults = {
       theme: 'light',
       shuffleOptions: true,
       instantFeedbackExam: true,
@@ -39,6 +35,24 @@
       // problemId -> { solved: boolean, attempts: number, variantsSolved: number }
       problemsSolved: {}
     };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            ...defaults,
+            ...parsed,
+            progress: parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {},
+            bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+            tickets: parsed.tickets && typeof parsed.tickets === 'object' ? parsed.tickets : {},
+            randomHistory: Array.isArray(parsed.randomHistory) ? parsed.randomHistory : [],
+            problemsSolved: parsed.problemsSolved && typeof parsed.problemsSolved === 'object' ? parsed.problemsSolved : {}
+          };
+        }
+      }
+    } catch (_) {}
+    return defaults;
   }
 
   let store = loadStore();
@@ -1621,7 +1635,7 @@
   }
 
   // ==================== GLOBAL EVENTS ====================
-  document.querySelectorAll('.mode-tab').forEach(btn => {
+  document.querySelectorAll('.mode-tab[data-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
       clearTimer();
       session = null;
