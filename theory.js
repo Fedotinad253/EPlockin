@@ -46,13 +46,16 @@
 
     PARTS.forEach(part => {
       tocHtml += `
-        <div class="th-toc-part">
+        <div class="th-toc-part" data-toc-part="${part.id}">
           <a class="th-toc-part-link" href="#${part.id}" data-target="${part.id}">
-            <span class="th-toc-part-num">${part.num}.</span> ${part.title}
+            <span class="th-toc-part-num">${part.num}.</span>
+            <span>${part.title}</span>
           </a>
-          ${part.sections.map(sec => `
-            <a class="th-toc-sub" href="#${sec.id}" data-target="${sec.id}">${sec.title}</a>
-          `).join('')}
+          <div class="th-toc-subs">
+            ${part.sections.map(sec => `
+              <a class="th-toc-sub" href="#${sec.id}" data-target="${sec.id}" data-part="${part.id}">${sec.title}</a>
+            `).join('')}
+          </div>
         </div>
       `;
 
@@ -249,24 +252,46 @@
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
       const parts = document.querySelectorAll('.th-part');
+      const tocParts = document.querySelectorAll('.th-toc-part');
+
       if (!q) {
         parts.forEach(p => {
           p.classList.remove('hidden');
           p.querySelectorAll('.th-section').forEach(s => s.classList.remove('hidden'));
+        });
+        tocParts.forEach(tp => {
+          tp.classList.remove('hidden');
+          tp.querySelectorAll('.th-toc-sub').forEach(a => a.classList.remove('hidden'));
         });
         status.classList.add('hidden');
         return;
       }
 
       let matchedSections = 0;
+      const matchedIds = new Set();
+
       parts.forEach(p => {
         let partMatches = 0;
         p.querySelectorAll('.th-section').forEach(s => {
           const hit = s.textContent.toLowerCase().includes(q);
           s.classList.toggle('hidden', !hit);
-          if (hit) { partMatches += 1; matchedSections += 1; }
+          if (hit) {
+            partMatches += 1;
+            matchedSections += 1;
+            matchedIds.add(s.id);
+          }
         });
         p.classList.toggle('hidden', partMatches === 0);
+      });
+
+      tocParts.forEach(tp => {
+        let tocHits = 0;
+        tp.querySelectorAll('.th-toc-sub').forEach(a => {
+          const hit = matchedIds.has(a.getAttribute('data-target'));
+          a.classList.toggle('hidden', !hit);
+          if (hit) tocHits += 1;
+        });
+        tp.classList.toggle('hidden', tocHits === 0);
       });
 
       status.textContent = matchedSections > 0
@@ -276,32 +301,169 @@
     });
   }
 
-  // ==================== SCROLL PROGRESS & MOBILE TOC ====================
+  // ==================== SCROLL PROGRESS, SCROLLSPY & NAVIGATION ====================
   function initScrollAndNav() {
     const bar = document.getElementById('readingProgress');
+    const layout = document.getElementById('theoryLayout');
     const sidebar = document.getElementById('theorySidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
     const tocToggle = document.getElementById('tocToggleBtn');
     const tocClose = document.getElementById('tocCloseBtn');
+    const desktopToggle = document.getElementById('sidebarCollapseBtn');
+    const mobileCurrent = document.getElementById('mobileCurrentSection');
+    const mobileTopBtn = document.getElementById('mobileTopBtn');
+    const desktopTopBtn = document.getElementById('desktopTopBtn');
 
-    window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      if (bar) bar.style.width = pct + '%';
-    }, { passive: true });
+    // Desktop sidebar collapse persistence
+    const COLLAPSE_KEY = 'ep_theory_sidebar_collapsed';
+    if (layout && desktopToggle) {
+      try {
+        if (localStorage.getItem(COLLAPSE_KEY) === '1') {
+          layout.classList.add('sidebar-collapsed');
+          desktopToggle.setAttribute('aria-expanded', 'false');
+        }
+      } catch (_) {}
 
-    if (tocToggle && sidebar) {
-      tocToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+      desktopToggle.addEventListener('click', () => {
+        const collapsed = layout.classList.toggle('sidebar-collapsed');
+        desktopToggle.setAttribute('aria-expanded', String(!collapsed));
+        try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch (_) {}
+      });
     }
-    if (tocClose && sidebar) {
-      tocClose.addEventListener('click', () => sidebar.classList.remove('open'));
+
+    // Mobile drawer helpers
+    function setDrawerOpen(open) {
+      if (!sidebar) return;
+      sidebar.classList.toggle('open', open);
+      if (backdrop) backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('th-drawer-open', open);
+      if (tocToggle) tocToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    if (tocToggle) {
+      tocToggle.addEventListener('click', () => {
+        setDrawerOpen(!sidebar.classList.contains('open'));
+      });
+    }
+    if (tocClose) {
+      tocClose.addEventListener('click', () => setDrawerOpen(false));
+    }
+    if (backdrop) {
+      backdrop.addEventListener('click', () => setDrawerOpen(false));
     }
     if (sidebar) {
       sidebar.addEventListener('click', e => {
-        if (e.target.closest('a') && window.innerWidth <= 960) {
-          sidebar.classList.remove('open');
+        if (e.target.closest('a') && window.innerWidth <= 1024) {
+          setDrawerOpen(false);
         }
       });
     }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && sidebar && sidebar.classList.contains('open')) {
+        setDrawerOpen(false);
+      }
+    });
+
+    // Back to top
+    const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (mobileTopBtn) mobileTopBtn.addEventListener('click', scrollToTop);
+    if (desktopTopBtn) desktopTopBtn.addEventListener('click', scrollToTop);
+
+    // Scroll progress + scrollspy
+    const sections = Array.from(document.querySelectorAll('.th-section'));
+    const tocSubMap = new Map();
+    const tocPartMap = new Map();
+    document.querySelectorAll('.th-toc-sub[data-target]').forEach(a => {
+      tocSubMap.set(a.getAttribute('data-target'), a);
+    });
+    document.querySelectorAll('.th-toc-part-link[data-target]').forEach(a => {
+      tocPartMap.set(a.getAttribute('data-target'), a);
+    });
+
+    let activeSecId = null;
+    let activePartId = null;
+    let ticking = false;
+
+    function updateOnScroll() {
+      ticking = false;
+      const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+      if (bar) bar.style.width = pct + '%';
+
+      const showTop = y > 420;
+      if (mobileTopBtn) mobileTopBtn.classList.toggle('hidden', !showTop);
+      if (desktopTopBtn) desktopTopBtn.classList.toggle('hidden', !showTop);
+
+      // Find active section
+      const offset = window.innerWidth <= 1024 ? 130 : 100;
+      let currentSec = null;
+      for (let i = 0; i < sections.length; i++) {
+        const s = sections[i];
+        if (s.classList.contains('hidden')) continue;
+        const rect = s.getBoundingClientRect();
+        if (rect.top <= offset) {
+          currentSec = s;
+        } else {
+          break;
+        }
+      }
+
+      if (!currentSec) {
+        if (mobileCurrent) mobileCurrent.textContent = 'Начало учебника';
+        if (activeSecId && tocSubMap.has(activeSecId)) {
+          tocSubMap.get(activeSecId).classList.remove('active');
+        }
+        if (activePartId && tocPartMap.has(activePartId)) {
+          tocPartMap.get(activePartId).classList.remove('active');
+        }
+        activeSecId = null;
+        activePartId = null;
+        return;
+      }
+
+      const secId = currentSec.id;
+      const partEl = currentSec.closest('.th-part');
+      const partId = partEl ? partEl.id : null;
+
+      if (secId !== activeSecId) {
+        if (activeSecId && tocSubMap.has(activeSecId)) {
+          tocSubMap.get(activeSecId).classList.remove('active');
+        }
+        const nextSub = tocSubMap.get(secId);
+        if (nextSub) {
+          nextSub.classList.add('active');
+          if (window.innerWidth > 1024 && layout && !layout.classList.contains('sidebar-collapsed')) {
+            nextSub.scrollIntoView({ block: 'nearest' });
+          }
+        }
+        activeSecId = secId;
+
+        if (mobileCurrent) {
+          const h3 = currentSec.querySelector('h3');
+          mobileCurrent.textContent = h3 ? h3.textContent : 'Учебник теории';
+        }
+      }
+
+      if (partId !== activePartId) {
+        if (activePartId && tocPartMap.has(activePartId)) {
+          tocPartMap.get(activePartId).classList.remove('active');
+        }
+        if (partId && tocPartMap.has(partId)) {
+          tocPartMap.get(partId).classList.add('active');
+        }
+        activePartId = partId;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }, { passive: true });
+
+    updateOnScroll();
   }
 
   // ==================== INIT ====================
