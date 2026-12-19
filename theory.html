@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Теория полупроводников и ЭП — Полный учебник к зачёту</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theory.css" />
+</head>
+<body>
+  <div class="th-progress-track" aria-hidden="true"><div id="readingProgress" class="th-progress-bar"></div></div>
+
+  <div class="app-shell">
+    <!-- Sticky Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner th-topbar-inner">
+        <a class="brand" href="index.html" aria-label="Вернуться в тренажёр ЭП">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="3"/>
+              <rect x="9" y="9" width="6" height="6" rx="1"/>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>ЭП Теория</strong>
+            <small>12 частей • Билеты и PDF</small>
+          </span>
+        </a>
+
+        <nav class="mode-tabs" aria-label="Навигация по сайту">
+          <a class="mode-tab" href="index.html">
+            <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Тренажёр (тесты)</span>
+          </a>
+          <a class="mode-tab active" href="theory.html" aria-current="page">
+            <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Учебник теории</span>
+          </a>
+          <a class="mode-tab" href="#part-11">
+            <svg class="tab-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Разбор билета</span>
+          </a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn th-toc-mobile-btn" id="tocToggleBtn" type="button" title="Оглавление" aria-label="Открыть оглавление">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" type="button" title="Переключить тему" aria-label="Переключить светлую и тёмную тему">
+            <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout: Sidebar TOC + Theory Content -->
+    <div class="th-layout">
+      <aside class="th-sidebar" id="theorySidebar" aria-label="Оглавление учебника">
+        <div class="th-sidebar-head">
+          <strong>Оглавление</strong>
+          <button type="button" class="icon-btn th-sidebar-close" id="tocCloseBtn" aria-label="Закрыть оглавление">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="th-search-box">
+          <input type="search" id="theorySearch" class="th-search-input" placeholder="Поиск: h21, КТ908А, пробой, ОУ..." autocomplete="off" />
+          <div id="searchStatus" class="th-search-status hidden"></div>
+        </div>
+        <nav id="theoryToc" class="th-toc"></nav>
+      </aside>
+
+      <main class="th-main" id="theoryMain">
+        <!-- Hero Banner -->
+        <section class="th-hero">
+          <div class="th-hero-badge">Полное учебное пособие к зачёту по ЭП (БГУИР)</div>
+          <h1>Теория полупроводников и электронных приборов</h1>
+          <p class="th-hero-lead">
+            Самостоятельный учебник с нуля до уверенного решения любых вариаций билетов: физика полупроводников, p–n-переход, диоды и ГОСТ-маркировка, выпрямители, BJT, JFET/MOSFET, классы усиления A/B/AB/C, ОУ, тиристоры, графики, формулы, разбор реального билета (13 вопросов) и аудит ошибок PDF.
+          </p>
+          <div class="th-hero-actions">
+            <a class="btn btn-primary" href="#part-1">Начать с Части I</a>
+            <a class="btn btn-secondary" href="#part-11">Разбор реального билета</a>
+            <a class="btn btn-secondary" href="#gostDecoderWidget">Декодер ГОСТ</a>
+            <a class="btn btn-secondary" href="#part-12">Чек-лист и задачи</a>
+          </div>
+        </section>
+
+        <!-- Dynamic Content Container -->
+        <div id="theoryContent"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Diagram Zoom Lightbox -->
+  <div id="zoomModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Увеличенная схема">
+    <div class="modal-card zoom-modal">
+      <div class="modal-header">
+        <h2 id="zoomTitle">Схема</h2>
+        <button class="icon-btn" id="zoomCloseBtn" type="button" aria-label="Закрыть">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="zoomBody" class="zoom-body"></div>
+    </div>
+  </div>
+
+  <script src="diagrams.js"></script>
+  <script src="theory_diagrams.js"></script>
+  <script src="theory_data_1.js"></script>
+  <script src="theory_data_2.js"></script>
+  <script src="theory_data_3.js"></script>
+  <script src="theory.js"></script>
+</body>
+</html>

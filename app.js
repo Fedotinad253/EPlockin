@@ -1724,6 +1724,10 @@
   });
 
   // Boot
+  const initialHash = window.location.hash.replace('#', '');
+  if (['training', 'tickets', 'random', 'problems'].includes(initialHash)) {
+    activeTab = initialHash;
+  }
   applyTheme();
   render();
 })();
