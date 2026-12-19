@@ -480,5 +480,68 @@ window.EP_THEORY_DIAGRAMS = {
         <text x="142" y="222" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">U_вых = K_U · (U₊ − U₋)</text>
       </g>
     </svg>
+  `,
+
+  // 9. Наглядное сравнение токов и h21 в схемах ОБ, ОЭ и ОК (на примере I_Б=1 мА, I_К=100 мА, I_Э=101 мА)
+  bjt_configs_intuition: `
+    <svg viewBox="0 0 640 235" class="ep-svg" role="img" aria-label="Сравнение входного и выходного тока и параметра h21 в схемах ОБ, ОЭ и ОК">
+      <defs>
+        <marker id="td-arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <text x="320" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Один и тот же транзистор (β = 100): I_Б = 1 мА, I_К = 100 мА, I_Э = I_Б + I_К = 101 мА</text>
+
+      <!-- Card 1: CB (ОБ) -->
+      <g transform="translate(12,32)">
+        <rect x="0" y="0" width="196" height="190" rx="10" fill="var(--surface-subtle, #f1f5fd)" stroke="var(--border, #e2e8f0)" stroke-width="1.4"/>
+        <text x="98" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">1. Общая база (ОБ)</text>
+        <text x="98" y="38" text-anchor="middle" font-size="10.5" fill="var(--text-soft, #64748b)">Общий электрод: База (Б)</text>
+        <!-- Flow -->
+        <rect x="14" y="50" width="168" height="32" rx="6" fill="var(--warning-soft, #fffbeb)" stroke="var(--warning-border, #fcd34d)"/>
+        <text x="98" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Вход: I_Э = 101 мА</text>
+        <line x1="98" y1="84" x2="98" y2="104" stroke="currentColor" stroke-width="1.8" marker-end="url(#td-arr9)"/>
+        <text x="150" y="98" text-anchor="middle" font-size="9.5" fill="var(--danger, #dc2626)">−1 мА в Б</text>
+        <rect x="14" y="106" width="168" height="32" rx="6" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary-border, #bfdbfe)"/>
+        <text x="98" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Выход: I_К = 100 мА</text>
+        <!-- Result -->
+        <text x="98" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary, #2563eb)">h₂₁Б = 100 / 101 ≈ 0,99</text>
+        <text x="98" y="176" text-anchor="middle" font-size="10.5" fill="var(--text-muted, #475569)">Ток не усиливает (α &lt; 1)</text>
+      </g>
+
+      <!-- Card 2: CE (ОЭ) -->
+      <g transform="translate(222,32)">
+        <rect x="0" y="0" width="196" height="190" rx="10" fill="var(--surface-subtle, #f1f5fd)" stroke="var(--primary-border, #bfdbfe)" stroke-width="1.6"/>
+        <text x="98" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--primary, #2563eb)">2. Общий эмиттер (ОЭ)</text>
+        <text x="98" y="38" text-anchor="middle" font-size="10.5" fill="var(--text-soft, #64748b)">Общий электрод: Эмиттер (Э)</text>
+        <!-- Flow -->
+        <rect x="14" y="50" width="168" height="32" rx="6" fill="var(--warning-soft, #fffbeb)" stroke="var(--warning-border, #fcd34d)"/>
+        <text x="98" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Вход: I_Б = 1 мА</text>
+        <line x1="98" y1="84" x2="98" y2="104" stroke="currentColor" stroke-width="1.8" marker-end="url(#td-arr9)"/>
+        <text x="148" y="98" text-anchor="middle" font-size="9.5" fill="var(--success, #059669)">× β (100)</text>
+        <rect x="14" y="106" width="168" height="32" rx="6" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary-border, #bfdbfe)"/>
+        <text x="98" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Выход: I_К = 100 мА</text>
+        <!-- Result -->
+        <text x="98" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary, #2563eb)">h₂₁Э = 100 / 1 = 100</text>
+        <text x="98" y="176" text-anchor="middle" font-size="10.5" fill="var(--text-muted, #475569)">Усиливает и I, и U → макс. K_P</text>
+      </g>
+
+      <!-- Card 3: CC (ОК) -->
+      <g transform="translate(432,32)">
+        <rect x="0" y="0" width="196" height="190" rx="10" fill="var(--surface-subtle, #f1f5fd)" stroke="var(--success-border, #6ee7b7)" stroke-width="1.6"/>
+        <text x="98" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success, #059669)">3. Общий коллектор (ОК)</text>
+        <text x="98" y="38" text-anchor="middle" font-size="10.5" fill="var(--text-soft, #64748b)">Общий электрод: Коллектор (К)</text>
+        <!-- Flow -->
+        <rect x="14" y="50" width="168" height="32" rx="6" fill="var(--warning-soft, #fffbeb)" stroke="var(--warning-border, #fcd34d)"/>
+        <text x="98" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Вход: I_Б = 1 мА</text>
+        <line x1="98" y1="84" x2="98" y2="104" stroke="currentColor" stroke-width="1.8" marker-end="url(#td-arr9)"/>
+        <text x="150" y="98" text-anchor="middle" font-size="9.5" fill="var(--success, #059669)">I_К + I_Б</text>
+        <rect x="14" y="106" width="168" height="32" rx="6" fill="var(--success-soft, #ecfdf5)" stroke="var(--success-border, #6ee7b7)"/>
+        <text x="98" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">Выход: I_Э = 101 мА</text>
+        <!-- Result -->
+        <text x="98" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="var(--success, #059669)">h₂₁К = 101 / 1 = 101</text>
+        <text x="98" y="176" text-anchor="middle" font-size="10.5" fill="var(--text-muted, #475569)">Макс. h₂₁ = β + 1 (но K_U ≈ 1)</text>
+      </g>
+    </svg>
   `
 };
