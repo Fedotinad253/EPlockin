@@ -7,7 +7,10 @@
   const EXAM_SECONDS = 20 * 60;
 
   const TOPIC_MAP = Object.fromEntries(window.EP_TOPICS.map(t => [t.id, t]));
-  const QUESTION_MAP = Object.fromEntries(window.EP_QUESTIONS.map(q => [q.id, q]));
+  const GENERATED_QUESTIONS = window.EP_GENERATED_QUESTIONS || [];
+  const ALL_QUESTIONS = window.EP_QUESTIONS.concat(GENERATED_QUESTIONS);
+  const BASE_QUESTION_IDS = new Set(window.EP_QUESTIONS.map(q => q.id));
+  const QUESTION_MAP = Object.fromEntries(ALL_QUESTIONS.map(q => [q.id, q]));
   const NOTE_MAP = Object.fromEntries((window.EP_NOTES || []).map(n => [n.id, n]));
 
   function getNoteForQuestion(qId) {
@@ -287,11 +290,14 @@
   // -------------------- MODE 1: TRAINING HOME --------------------
   function renderTrainingHome() {
     const total = window.EP_QUESTIONS.length;
-    const entries = Object.values(store.progress);
-    const solvedCorrect = entries.filter(e => e.status === 'correct').length;
-    const mistakesIds = Object.keys(store.progress).map(Number).filter(id => store.progress[id].status === 'wrong');
-    const solvedTotal = entries.length;
+    const baseEntries = Object.entries(store.progress)
+      .filter(([id]) => BASE_QUESTION_IDS.has(Number(id)))
+      .map(([, val]) => val);
+    const solvedCorrect = baseEntries.filter(e => e.status === 'correct').length;
+    const mistakesIds = Object.keys(store.progress).map(Number).filter(id => store.progress[id].status === 'wrong' && QUESTION_MAP[id]);
+    const solvedTotal = baseEntries.length;
     const accuracy = solvedTotal > 0 ? Math.round((solvedCorrect / solvedTotal) * 100) : 0;
+    const genSolvedCorrect = GENERATED_QUESTIONS.filter(q => store.progress[q.id]?.status === 'correct').length;
 
     const topicCards = window.EP_TOPICS.map(topic => {
       const qs = window.EP_QUESTIONS.filter(q => q.topic === topic.id);
@@ -363,6 +369,11 @@
           <button class="btn" id="openNotesFromHomeBtn" type="button">
             Конспект-шпаргалка
           </button>
+          ${GENERATED_QUESTIONS.length ? `
+            <button class="btn" id="startGeneratedBtn" type="button">
+              Сгенерированные по конспекту (${genSolvedCorrect ? `${genSolvedCorrect}/` : ''}${GENERATED_QUESTIONS.length})
+            </button>
+          ` : ''}
         </div>
         <div class="action-group">
           <label class="chip-toggle">
@@ -418,6 +429,18 @@
 
     document.getElementById('openNotesFromHomeBtn')?.addEventListener('click', () => {
       openNotesModal(null);
+    });
+
+    document.getElementById('startGeneratedBtn')?.addEventListener('click', () => {
+      if (!GENERATED_QUESTIONS.length) return;
+      startSession({
+        mode: 'training',
+        title: 'Сгенерированные вопросы по конспекту',
+        subtitle: `По лекциям и фото конспектов • ${GENERATED_QUESTIONS.length} вопросов`,
+        questions: GENERATED_QUESTIONS.slice(),
+        timed: false,
+        instantFeedback: true
+      });
     });
 
     document.getElementById('practiceMistakesBtn')?.addEventListener('click', () => {
