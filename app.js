@@ -32,11 +32,14 @@
       // ticketId -> { bestScore, lastScore, passed, timeSec, date }
       tickets: {},
       // array of { score, total, passed, timeSec, date }
-      randomHistory: []
+      randomHistory: [],
+      // problemId -> { solved: boolean, attempts: number, variantsSolved: number }
+      problemsSolved: {}
     };
   }
 
   let store = loadStore();
+  if (!store.problemsSolved) store.problemsSolved = {};
   function saveStore() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
@@ -44,9 +47,14 @@
   }
 
   // ==================== APP RUNTIME STATE ====================
-  let activeTab = 'training'; // 'training' | 'tickets' | 'random'
+  let activeTab = 'training'; // 'training' | 'tickets' | 'random' | 'problems'
   let session = null; // active quiz session or null
   let timerHandle = null;
+  let activeProblemId = null;
+  const problemVariants = {};
+  const problemInputs = {};
+  const problemCheckState = {};
+  const problemShowSteps = {};
 
   // ==================== HELPERS ====================
   function esc(str) {
@@ -267,6 +275,9 @@
     } else if (activeTab === 'tickets') {
       main.innerHTML = renderTicketsHome();
       bindTicketsHomeEvents();
+    } else if (activeTab === 'problems') {
+      main.innerHTML = activeProblemId ? renderProblemDetail(activeProblemId) : renderProblemsHome();
+      bindProblemsEvents();
     } else {
       main.innerHTML = renderRandomHome();
       bindRandomHomeEvents();
@@ -1203,11 +1214,395 @@
     document.getElementById('notesModal').classList.add('hidden');
   }
 
+  // ==================== MODE 4: PROBLEMS (ЗАДАЧИ) ====================
+  function getProblemList() {
+    return window.EP_PROBLEMS || [];
+  }
+
+  function getProblemById(id) {
+    return getProblemList().find(p => p.id === id) || null;
+  }
+
+  function getProblemVariant(problem) {
+    if (!problemVariants[problem.id]) {
+      problemVariants[problem.id] = problem.defaultVariant();
+    }
+    return problemVariants[problem.id];
+  }
+
+  function parseNumericInput(raw) {
+    if (raw === null || raw === undefined) return NaN;
+    const cleaned = String(raw).trim().replace(/\s+/g, '').replace(',', '.');
+    if (!cleaned) return NaN;
+    return Number(cleaned);
+  }
+
+  function isFieldCorrect(field, rawValue) {
+    if (field.type === 'choice') {
+      return rawValue === field.expected;
+    }
+    const val = parseNumericInput(rawValue);
+    if (!Number.isFinite(val)) return false;
+    const expectedList = Array.isArray(field.expected) ? field.expected : [field.expected];
+    const pct = (field.tolerancePct ?? 5) / 100;
+    const absTol = field.toleranceAbs ?? 0;
+    return expectedList.some(exp => {
+      const tol = Math.max(Math.abs(exp) * pct, absTol, 0.05);
+      return Math.abs(val - exp) <= tol;
+    });
+  }
+
+  function renderProblemsHome() {
+    const problems = getProblemList();
+    const solvedCount = problems.filter(p => store.problemsSolved[p.id]?.solved).length;
+    const totalVariantsSolved = problems.reduce((acc, p) => acc + (store.problemsSolved[p.id]?.variantsSolved || 0), 0);
+
+    const cards = problems.map(p => {
+      const st = store.problemsSolved[p.id];
+      const badgeClass = st?.solved ? 'problem-status-badge solved' : 'problem-status-badge';
+      const badgeText = st?.solved
+        ? `Решено${st.variantsSolved > 1 ? ` (${st.variantsSolved} вар.)` : ''}`
+        : 'Не решено';
+
+      return `
+        <button class="topic-card problem-card" data-problem-id="${p.id}" type="button">
+          <div class="topic-top">
+            <span class="problem-num-pill">Задача ${p.number}</span>
+            <span class="${badgeClass}">${badgeText}</span>
+          </div>
+          <span class="problem-cat">${esc(p.category)}</span>
+          <h3>${esc(p.title)}</h3>
+          <p class="topic-desc">${esc(p.shortDesc)}</p>
+          <div class="topic-foot">
+            <span class="problem-source">${esc(p.source)}</span>
+            <span class="topic-cta">Решать →</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    return `
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Расчётные задачи по ЭП</h1>
+          <p class="section-subtitle">Задачи из конспектов лекций (стабилитрон и расчёт каскадов ОЭ по β и по ВАХ) со схемами, пошаговым разбором и генератором вариантов.</p>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <span class="stat-label">Решено типов задач</span>
+          <span class="stat-value ok">${solvedCount} / ${problems.length}</span>
+          <span class="stat-hint">${problems.length ? Math.round((solvedCount / problems.length) * 100) : 0}% раздела</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Решено вариантов</span>
+          <span class="stat-value">${totalVariantsSolved}</span>
+          <span class="stat-hint">Включая сгенерированные</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Формат проверки</span>
+          <span class="stat-value">±5–7%</span>
+          <span class="stat-hint">Учитывает округление и ряд E24</span>
+        </div>
+      </div>
+
+      <div class="topics-grid problems-grid">
+        ${cards}
+      </div>
+    `;
+  }
+
+  function renderProblemDetail(problemId) {
+    const p = getProblemById(problemId);
+    if (!p) {
+      activeProblemId = null;
+      return renderProblemsHome();
+    }
+
+    const v = getProblemVariant(p);
+    const inputs = p.getInputs(v);
+    const values = problemInputs[p.id] || {};
+    const check = problemCheckState[p.id] || null;
+    const showSteps = Boolean(problemShowSteps[p.id]);
+    const steps = p.getSteps(v);
+    const diagramSvg = p.renderDiagram(v);
+    const allProblems = getProblemList();
+    const curIdx = allProblems.findIndex(item => item.id === p.id);
+    const prevProblem = curIdx > 0 ? allProblems[curIdx - 1] : null;
+    const nextProblem = curIdx >= 0 && curIdx < allProblems.length - 1 ? allProblems[curIdx + 1] : null;
+
+    const givenHtml = p.getGiven(v).map(item => `<li>${esc(item)}</li>`).join('');
+    const formulasHtml = p.formulas.map(f => `<div class="problem-formula-item">${esc(f)}</div>`).join('');
+
+    const inputsHtml = inputs.map(field => {
+      const curVal = values[field.id] ?? '';
+      const fieldResult = check ? check.fields[field.id] : null;
+      const stateClass = fieldResult === true ? 'is-ok' : fieldResult === false ? 'is-bad' : '';
+
+      if (field.type === 'choice') {
+        const optsHtml = field.options.map(opt => `
+          <label class="problem-choice-opt ${curVal === opt.value ? 'selected' : ''}">
+            <input type="radio" name="prob_${p.id}_${field.id}" data-field-id="${field.id}" value="${opt.value}" ${curVal === opt.value ? 'checked' : ''} />
+            <span>${esc(opt.label)}</span>
+          </label>
+        `).join('');
+        return `
+          <div class="problem-field ${stateClass}">
+            <div class="problem-field-label">${esc(field.label)}</div>
+            <div class="problem-choice-group">${optsHtml}</div>
+            ${fieldResult !== null ? `<div class="problem-field-feedback ${fieldResult ? 'ok' : 'bad'}">${fieldResult ? '✓ Верно' : `✗ Ожидается: ${esc(field.displayExpected)}`}</div>` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="problem-field ${stateClass}">
+          <label class="problem-field-label" for="probInput_${field.id}">${esc(field.label)}</label>
+          <div class="problem-input-wrap">
+            <input
+              id="probInput_${field.id}"
+              type="text"
+              inputmode="decimal"
+              class="problem-input"
+              data-field-id="${field.id}"
+              value="${esc(curVal)}"
+              placeholder="${esc(field.placeholder || '')}"
+              autocomplete="off"
+            />
+            <span class="problem-unit">${esc(field.unit || '')}</span>
+          </div>
+          ${fieldResult !== null ? `<div class="problem-field-feedback ${fieldResult ? 'ok' : 'bad'}">${fieldResult ? `✓ Верно (${esc(field.displayExpected)})` : `✗ Ожидается: ${esc(field.displayExpected)}`}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    const summaryBanner = check ? `
+      <div class="problem-banner ${check.allCorrect ? 'ok' : 'bad'}">
+        <strong>${check.allCorrect ? 'Задача решена верно!' : `Верно ${check.correctCount} из ${check.totalCount}`}</strong>
+        <span>${check.allCorrect ? 'Можно попробовать новый вариант с другими числами или перейти к следующей задаче.' : 'Проверьте выделенные поля или откройте пошаговый разбор ниже.'}</span>
+      </div>
+    ` : '';
+
+    const stepsHtml = showSteps ? `
+      <div class="problem-steps-card">
+        <h3>Пошаговый разбор ${v.isLecture ? '(пример из конспекта)' : '(текущий вариант)'}</h3>
+        <ol class="problem-steps-list">
+          ${steps.map(st => `
+            <li>
+              <div class="problem-step-title">${esc(st.title)}</div>
+              <pre class="problem-step-formula">${esc(st.formula)}</pre>
+            </li>
+          `).join('')}
+        </ol>
+      </div>
+    ` : '';
+
+    return `
+      <div class="problem-topbar">
+        <button class="btn btn-secondary" id="problemBackBtn" type="button">← Все задачи</button>
+        <div class="problem-topbar-actions">
+          ${p.noteSectionId ? `<button class="btn btn-secondary" id="problemNoteBtn" type="button">📖 Теория в конспекте</button>` : ''}
+          <button class="btn btn-secondary" id="problemNewVariantBtn" type="button">🎲 Новый вариант</button>
+          ${!v.isLecture ? `<button class="btn btn-secondary" id="problemResetLectureBtn" type="button">↺ Пример из конспекта</button>` : ''}
+        </div>
+      </div>
+
+      <article class="quiz-card problem-workspace">
+        <div class="problem-header-meta">
+          <span class="problem-num-pill">Задача ${p.number}</span>
+          <span class="problem-variant-pill ${v.isLecture ? 'lecture' : 'random'}">${v.isLecture ? 'Пример из конспекта' : 'Случайный вариант'}</span>
+          <span class="problem-source">${esc(p.source)}</span>
+        </div>
+
+        <h1 class="problem-title">${esc(p.title)}</h1>
+        <p class="problem-task-text">${esc(p.getTaskText(v))}</p>
+
+        <div class="problem-layout-top">
+          <div class="problem-given-box">
+            <h3>Дано</h3>
+            <ul>${givenHtml}</ul>
+          </div>
+          <div class="problem-diagram-box" id="problemDiagramBox" role="button" tabindex="0" title="Нажмите, чтобы увеличить схему">
+            ${diagramSvg}
+            <span class="diagram-zoom-hint">Нажмите для увеличения</span>
+          </div>
+        </div>
+
+        <details class="problem-formulas-details">
+          <summary>Основные формулы для решения</summary>
+          <div class="problem-formulas-list">${formulasHtml}</div>
+        </details>
+
+        <div class="problem-form-section">
+          <h3>Ваш ответ</h3>
+          <div class="problem-fields-grid">
+            ${inputsHtml}
+          </div>
+          ${summaryBanner}
+          <div class="problem-form-actions">
+            <button class="btn btn-primary" id="problemCheckBtn" type="button">Проверить ответ</button>
+            <button class="btn btn-secondary" id="problemToggleStepsBtn" type="button">${showSteps ? 'Скрыть разбор' : 'Показать пошаговый разбор'}</button>
+          </div>
+        </div>
+
+        ${stepsHtml}
+
+        <div class="problem-nav-footer">
+          ${prevProblem ? `<button class="btn btn-secondary" data-jump-problem="${prevProblem.id}" type="button">← Задача ${prevProblem.number}</button>` : '<span></span>'}
+          ${nextProblem ? `<button class="btn btn-secondary" data-jump-problem="${nextProblem.id}" type="button">Задача ${nextProblem.number} →</button>` : '<span></span>'}
+        </div>
+      </article>
+    `;
+  }
+
+  function checkCurrentProblem(p) {
+    const v = getProblemVariant(p);
+    const fields = p.getInputs(v);
+    const values = problemInputs[p.id] || {};
+    const fieldResults = {};
+    let correctCount = 0;
+
+    fields.forEach(f => {
+      const ok = isFieldCorrect(f, values[f.id]);
+      fieldResults[f.id] = ok;
+      if (ok) correctCount += 1;
+    });
+
+    const allCorrect = correctCount === fields.length;
+    problemCheckState[p.id] = {
+      fields: fieldResults,
+      correctCount,
+      totalCount: fields.length,
+      allCorrect
+    };
+
+    const prev = store.problemsSolved[p.id] || { solved: false, attempts: 0, variantsSolved: 0 };
+    store.problemsSolved[p.id] = {
+      solved: prev.solved || allCorrect,
+      attempts: prev.attempts + 1,
+      variantsSolved: prev.variantsSolved + (allCorrect ? 1 : 0)
+    };
+    saveStore();
+    render();
+  }
+
+  function bindProblemsEvents() {
+    document.querySelectorAll('.problem-card').forEach(card => {
+      card.addEventListener('click', () => {
+        activeProblemId = card.dataset.problemId;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    if (!activeProblemId) return;
+    const p = getProblemById(activeProblemId);
+    if (!p) return;
+
+    const backBtn = document.getElementById('problemBackBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        activeProblemId = null;
+        render();
+      });
+    }
+
+    const noteBtn = document.getElementById('problemNoteBtn');
+    if (noteBtn && p.noteSectionId) {
+      noteBtn.addEventListener('click', () => openNotesModal(p.noteSectionId));
+    }
+
+    const newVarBtn = document.getElementById('problemNewVariantBtn');
+    if (newVarBtn) {
+      newVarBtn.addEventListener('click', () => {
+        const prevJson = JSON.stringify(getProblemVariant(p));
+        let nextVar = p.generateVariant();
+        for (let i = 0; i < 6 && JSON.stringify(nextVar) === prevJson; i++) {
+          nextVar = p.generateVariant();
+        }
+        problemVariants[p.id] = nextVar;
+        problemInputs[p.id] = {};
+        delete problemCheckState[p.id];
+        problemShowSteps[p.id] = false;
+        render();
+      });
+    }
+
+    const resetBtn = document.getElementById('problemResetLectureBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        problemVariants[p.id] = p.defaultVariant();
+        problemInputs[p.id] = {};
+        delete problemCheckState[p.id];
+        problemShowSteps[p.id] = false;
+        render();
+      });
+    }
+
+    const diagramBox = document.getElementById('problemDiagramBox');
+    if (diagramBox) {
+      const openDiagram = () => openZoomModal(p.title, p.renderDiagram(getProblemVariant(p)));
+      diagramBox.addEventListener('click', openDiagram);
+      diagramBox.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDiagram();
+        }
+      });
+    }
+
+    document.querySelectorAll('.problem-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        if (!problemInputs[p.id]) problemInputs[p.id] = {};
+        problemInputs[p.id][inp.dataset.fieldId] = inp.value;
+      });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkCurrentProblem(p);
+        }
+      });
+    });
+
+    document.querySelectorAll('.problem-choice-opt input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (!problemInputs[p.id]) problemInputs[p.id] = {};
+        problemInputs[p.id][radio.dataset.fieldId] = radio.value;
+        document.querySelectorAll(`input[name="${radio.name}"]`).forEach(r => {
+          r.closest('.problem-choice-opt')?.classList.toggle('selected', r.checked);
+        });
+      });
+    });
+
+    const checkBtn = document.getElementById('problemCheckBtn');
+    if (checkBtn) {
+      checkBtn.addEventListener('click', () => checkCurrentProblem(p));
+    }
+
+    const stepsBtn = document.getElementById('problemToggleStepsBtn');
+    if (stepsBtn) {
+      stepsBtn.addEventListener('click', () => {
+        problemShowSteps[p.id] = !problemShowSteps[p.id];
+        render();
+      });
+    }
+
+    document.querySelectorAll('[data-jump-problem]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeProblemId = btn.dataset.jumpProblem;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
   // ==================== GLOBAL EVENTS ====================
   document.querySelectorAll('.mode-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       clearTimer();
       session = null;
+      activeProblemId = null;
       activeTab = btn.dataset.tab;
       render();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1217,6 +1612,7 @@
   document.getElementById('brandBtn').addEventListener('click', () => {
     clearTimer();
     session = null;
+    activeProblemId = null;
     activeTab = 'training';
     render();
     window.scrollTo({ top: 0, behavior: 'instant' });
