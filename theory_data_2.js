@@ -172,6 +172,10 @@ window.EP_THEORY_PARTS.push(
               </ul>
             </li>
           </ol>
+
+          <h4>Входные и выходные характеристики БТ (ОЭ и ОБ)</h4>
+          <div class="th-diagram-single" data-diagram="bjt_ce_input_output" data-caption="Схема с общим эмиттером (ОЭ): входные I_б(U_бэ) и выходные I_к(U_кэ) характеристики с областями работы и гиперболой P_к.max"></div>
+          <div class="th-diagram-single" data-diagram="bjt_cb_input_output" data-caption="Схема с общей базой (ОБ): входные I_э(U_бэ) и выходные I_к(U_кб) характеристики (обратите внимание на область насыщения при U_кб < 0)"></div>
         `
       },
       {
@@ -259,6 +263,8 @@ window.EP_THEORY_PARTS.push(
             <div class="th-diagram-card" data-diagram="opt_sym_jfet_n" data-caption="УГО n-канального JFET (стрелка затвора К каналу)"></div>
             <div class="th-diagram-card" data-diagram="char_jfet" data-caption="Сток-затворная (передаточная) характеристика JFET"></div>
           </div>
+
+          <div class="th-diagram-single" data-diagram="jfet_transfer_output" data-caption="Передаточная I_с(U_зи) и выходная I_с(U_си) характеристики JFET (n-канал) с точками отсечки U_зи.отс и начального тока I_с.нач"></div>
         `
       },
       {
@@ -279,6 +285,8 @@ window.EP_THEORY_PARTS.push(
           </div>
 
           <div class="th-diagram-single" data-diagram="mosfet_regions" data-caption="Передаточная I_С(U_ЗИ) и выходная I_С(U_СИ) характеристики n-канального MOSFET с тремя областями работы"></div>
+
+          <div class="th-diagram-single" data-diagram="fet_all_transfer_compare" data-caption="Шпаргалка по передаточным характеристикам всех 3 типов полевых транзисторов (n-канал): как отличить по графику за 1 секунду"></div>
 
           <div class="th-callout th-callout-warn">
             <strong>Две критические ловушки по MOSFET (требования точности!):</strong>
@@ -439,6 +447,8 @@ window.EP_THEORY_PARTS.push(
               <li>Режим <strong>D</strong> → ключевой режим: транзистор мгновенно перескакивает между <strong>отсечкой (точка 1)</strong> и <strong>насыщением (точка 4/5)</strong>, не задерживаясь в середине!</li>
             </ul>
           </div>
+
+          <div class="th-diagram-single" data-diagram="amp_classes_transfer" data-caption="Положение точки покоя Q для классов усиления A, AB, B, C на передаточной характеристике и форма выходного тока I_к(t)"></div>
         `
       },
       {
@@ -448,6 +458,7 @@ window.EP_THEORY_PARTS.push(
           <p><strong>Операционный усилитель (ОУ)</strong> — интегральный дифференциальный усилитель постоянного тока с очень большим коэффициентом усиления, предназначенный для работы в схемах с отрицательной обратной связью (ООС).</p>
 
           <div class="th-diagram-single" data-diagram="thyristor_opamp" data-caption="Слева: ВАХ тиристора (SCR). Справа: УГО и 5 главных свойств идеального ОУ"></div>
+          <div class="th-diagram-single" data-diagram="opamp_transfer_bode" data-caption="Передаточная характеристика ОУ U_вых(U_д) с уровнями насыщения ±U_нас и АЧХ ОУ (диаграмма Боде с ООС и без ООС)"></div>
 
           <table class="th-table">
             <thead><tr><th>Параметр ОУ</th><th>Идеальный ОУ (нужно знать наизусть!)</th><th>Реальный ОУ (напр. LM358, TL071)</th></tr></thead>
@@ -489,6 +500,8 @@ window.EP_THEORY_PARTS.push(
             <li><strong>Защёлкивание и выключение:</strong> после открытия тиристор <strong>нельзя закрыть снятием сигнала с УЭ!</strong> Он остаётся открытым (защёлкнутым), пока прямой ток превышает <strong>ток удержания <code>I_удерж</code></strong> (а чтобы надёжно открыться, ток должен достичь <strong>тока защёлкивания <code>I_защ &gt; I_удерж</code></strong>). Чтобы выключить тиристор, нужно уменьшить анодный ток ниже <code>I_удерж</code> (или сменить полярность напряжения — в цепях переменного тока он закрывается сам при переходе синусоиды через ноль).</li>
             <li><strong>Симистор (Triac)</strong> — симметричный тиристор (эквивалент двух встречно-параллельных тринисторов), проводит ток <strong>в обоих направлениях</strong> → идеален для регулирования мощности переменного тока (диммеры, регуляторы двигателей).</li>
           </ul>
+
+          <div class="th-diagram-single" data-diagram="thyristor_vax_full" data-caption="Полная S-образная ВАХ тиристора (тринистора): напряжение включения U_вкл, влияние тока управления I_у и ток удержания I_уд"></div>
 
           <div class="th-diagram-grid">
             <div class="th-diagram-card" data-diagram="opt_sym_thyristor" data-caption="УГО тринистора (SCR): анод, катод и управляющий электрод"></div>

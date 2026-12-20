@@ -90,14 +90,50 @@
     tocEl.innerHTML = tocHtml;
     contentEl.innerHTML = contentHtml;
 
-    // Hydrate embedded SVG diagrams
+    // Hydrate embedded SVG diagrams + critical-point legends underneath
+    const GRAPH_POINTS = window.EP_THEORY_GRAPH_POINTS || {};
     contentEl.querySelectorAll('[data-diagram]').forEach(el => {
       const key = el.getAttribute('data-diagram');
       const caption = el.getAttribute('data-caption') || '';
       const svg = ALL_DIAGRAMS[key];
       if (!svg) return;
-      el.innerHTML = svg + (caption ? `<div class="th-diagram-caption">${caption} (нажмите для увеличения)</div>` : '');
-      el.addEventListener('click', () => openZoom(svg, caption || 'Схема'));
+
+      const points = GRAPH_POINTS[key];
+      const legendHtml = Array.isArray(points) && points.length
+        ? `
+          <div class="th-points-legend" aria-label="Критические точки графика">
+            <div class="th-points-title">Критические точки, которые нужно запомнить:</div>
+            <ul class="th-points-list">
+              ${points.map(pt => `
+                <li class="th-point-row">
+                  <span class="th-point-sym tone-${pt.tone || 'primary'}">${pt.sym}</span>
+                  <span class="th-point-text">${pt.text}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `
+        : '';
+
+      el.innerHTML = `
+        <div class="th-diagram-stage" role="button" tabindex="0" aria-label="Увеличить: ${caption || 'схема'}">
+          ${svg}
+          ${caption ? `<div class="th-diagram-caption">${caption} <span class="th-zoom-note">(нажмите для увеличения)</span></div>` : ''}
+        </div>
+        ${legendHtml}
+      `;
+
+      const stage = el.querySelector('.th-diagram-stage');
+      if (stage) {
+        const triggerZoom = () => openZoom(svg, caption || 'Схема');
+        stage.addEventListener('click', triggerZoom);
+        stage.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerZoom();
+          }
+        });
+      }
     });
 
     // Wrap tables for horizontal scrolling on narrow viewports

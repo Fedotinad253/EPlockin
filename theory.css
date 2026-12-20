@@ -587,8 +587,11 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px;
-  cursor: zoom-in;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.th-diagram-stage {
+  cursor: zoom-in;
 }
 
 .th-diagram-card:hover,
@@ -602,7 +605,7 @@
   width: 100%;
   height: auto;
   display: block;
-  max-height: 290px;
+  max-height: 330px;
 }
 
 .th-diagram-caption {
@@ -611,6 +614,92 @@
   color: var(--text-soft);
   text-align: center;
   line-height: 1.4;
+}
+
+.th-zoom-note {
+  opacity: 0.78;
+}
+
+/* Critical points legend under graphs */
+.th-points-legend {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--border);
+  text-align: left;
+}
+
+.th-points-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  margin-bottom: 8px;
+}
+
+.th-points-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.th-point-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 !important;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.th-point-sym {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.th-point-sym.tone-primary {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.th-point-sym.tone-success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.th-point-sym.tone-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.th-point-sym.tone-warning {
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+
+.th-point-sym.tone-neutral {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.th-point-text {
+  min-width: 0;
 }
 
 /* ==================== WIDGETS & EXAMPLES ==================== */
@@ -1118,7 +1207,13 @@
 
   .th-diagram-card svg,
   .th-diagram-single svg {
-    max-height: 230px;
+    max-height: 250px;
+  }
+
+  .th-point-row {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12.8px;
   }
 
   .th-widget {
