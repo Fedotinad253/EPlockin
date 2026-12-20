@@ -711,6 +711,79 @@
         <circle cx="84" cy="222" r="4.5" fill="var(--danger, #dc2626)"/>
         <text x="96" y="242" font-size="11" font-weight="700" fill="var(--danger, #dc2626)">U_обр.проб</text>
       </svg>
+    `,
+
+    // 12. Графическое определение всех четырёх h-параметров (Задание №17 из билета!)
+    h_params_graphical_17: `
+      <svg viewBox="0 0 660 300" class="ep-svg" role="img" aria-label="Построения на входных и выходных ВАХ для расчёта h11, h12, h21, h22">
+        <defs>
+          <marker id="tg-arr-h17" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- LEFT: Input VAX -> h11 & h12 -->
+        <g transform="translate(8,8)">
+          <text x="148" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Входные ВАХ → h₁₁ и h₁₂</text>
+          <line x1="42" y1="248" x2="278" y2="248" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-h17)"/>
+          <line x1="42" y1="248" x2="42" y2="32" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-h17)"/>
+          <text x="274" y="266" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">U_бэ (В)</text>
+          <text x="50" y="42" font-size="11.5" font-weight="700" fill="currentColor">I_б (мкА)</text>
+
+          <!-- Curve U_ke = 0 -->
+          <path d="M 42 248 C 96 247, 118 232, 134 150 L 148 48" fill="none" stroke="var(--text-soft, #64748b)" stroke-width="2.2"/>
+          <text x="128" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-soft, #64748b)">U_кэ = 0</text>
+
+          <!-- Curve U_ke = 10 B -->
+          <path d="M 42 248 C 145 247, 178 234, 198 150 L 216 48" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.6"/>
+          <text x="228" y="44" font-size="10.5" font-weight="700" fill="var(--primary, #2563eb)">U_кэ = 10 В</text>
+
+          <!-- h12 construction: horizontal cut I_b = const -->
+          <line x1="42" y1="126" x2="203" y2="126" stroke="var(--warning, #d97706)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="138" cy="126" r="4" fill="var(--warning, #d97706)"/>
+          <circle cx="203" cy="126" r="4" fill="var(--warning, #d97706)"/>
+          <line x1="138" y1="118" x2="203" y2="118" stroke="var(--warning, #d97706)" stroke-width="2.2"/>
+          <text x="170" y="111" text-anchor="middle" font-size="11" font-weight="800" fill="var(--warning, #d97706)">ΔU_бэ (h₁₂)</text>
+          <text x="48" y="121" font-size="9.5" font-weight="700" fill="var(--warning, #d97706)">I_б=const</text>
+
+          <!-- h11 construction: slope triangle on U_ke = 10V -->
+          <polygon points="184,198 210,198 210,82" fill="var(--success-soft, #ecfdf5)" fill-opacity="0.7" stroke="var(--success, #059669)" stroke-width="1.8"/>
+          <text x="218" y="162" font-size="11" font-weight="800" fill="var(--success, #059669)">ΔI_б</text>
+          <text x="205" y="213" text-anchor="middle" font-size="11" font-weight="800" fill="var(--success, #059669)">ΔU_бэ (h₁₁)</text>
+        </g>
+
+        <!-- RIGHT: Output VAX -> h21 & h22 -->
+        <g transform="translate(302,8)">
+          <text x="175" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">Выходные ВАХ → h₂₁ и h₂₂</text>
+          <line x1="40" y1="248" x2="342" y2="248" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-h17)"/>
+          <line x1="40" y1="248" x2="40" y2="32" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-h17)"/>
+          <text x="338" y="266" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">U_кэ (В)</text>
+          <text x="48" y="42" font-size="11.5" font-weight="700" fill="currentColor">I_к (мА)</text>
+
+          <!-- Output curves (like ticket: 60, 75, 90 uA) -->
+          <path d="M 40 248 Q 52 198, 68 194 L 315 170" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
+          <path d="M 40 248 Q 52 152, 68 148 L 315 118" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.4"/>
+          <path d="M 40 248 Q 52 104, 68 98 L 315 62" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
+
+          <text x="320" y="174" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">60 мкА</text>
+          <text x="320" y="122" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">75 мкА</text>
+          <text x="320" y="66" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">90 мкА</text>
+
+          <!-- h21 construction: vertical cut U_ke = const -->
+          <line x1="156" y1="74" x2="156" y2="248" stroke="var(--danger, #dc2626)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="156" cy="86" r="4.5" fill="var(--danger, #dc2626)"/>
+          <circle cx="156" cy="138" r="4.5" fill="var(--danger, #dc2626)"/>
+          <line x1="156" y1="86" x2="156" y2="138" stroke="var(--danger, #dc2626)" stroke-width="3"/>
+          <text x="148" y="116" text-anchor="end" font-size="11" font-weight="800" fill="var(--danger, #dc2626)">ΔI_к (h₂₁)</text>
+          <text x="156" y="264" text-anchor="middle" font-size="10" font-weight="700" fill="var(--danger, #dc2626)">U_кэ = const</text>
+
+          <!-- h22 construction: slope triangle on single curve I_b = 60 uA -->
+          <polygon points="186,183 292,183 292,172" fill="var(--warning-soft, #fffbeb)" fill-opacity="0.85" stroke="var(--warning, #d97706)" stroke-width="1.8"/>
+          <text x="239" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--warning, #d97706)">ΔU_кэ (h₂₂)</text>
+          <text x="298" y="182" font-size="10.5" font-weight="800" fill="var(--warning, #d97706)">ΔI_к</text>
+          <text x="239" y="212" text-anchor="middle" font-size="9.5" fill="var(--text-soft, #64748b)">по одной кривой I_б = const</text>
+        </g>
+      </svg>
     `
   });
 
@@ -804,6 +877,12 @@
       { sym: 'ОДС (скачок)', tone: 'danger', text: 'Участок отрицательного дифференциального сопротивления — лавинообразный переброс в открытое состояние.' },
       { sym: 'I_уд', tone: 'danger', text: 'Ток удержания — критически важно! После открытия тиристор не закрывается по управляющему электроду: он закроется, только если анодный ток упадёт ниже I_уд.' },
       { sym: 'U_откр ≈ 1 В', tone: 'success', text: 'Малое прямое падение напряжения в открытом состоянии (тиристор проводит большие токи с малыми потерями).' }
+    ],
+    h_params_graphical_17: [
+      { sym: 'h₁₁ = ΔU_бэ / ΔI_б', tone: 'success', text: 'При U_кэ = const [Ом]: треугольник на одной кривой входной ВАХ (не забудьте перевести мкА → А: ×10⁻⁶).' },
+      { sym: 'h₁₂ = ΔU_бэ / ΔU_кэ', tone: 'warning', text: 'При I_б = const [безразм.]: горизонтальный срез между двумя входными кривыми (напр., U_кэ = 0 и 10 В).' },
+      { sym: 'h₂₁ = ΔI_к / ΔI_б', tone: 'danger', text: 'При U_кэ = const [безразм.]: вертикальный срез через две соседние выходные кривые (перевести мА → мкА: ×1000).' },
+      { sym: 'h₂₂ = ΔI_к / ΔU_кэ', tone: 'warning', text: 'При I_б = const [См / Ом⁻¹]: треугольник наклона на одной выходной кривой (перевести мА → А: ×10⁻³).' }
     ]
   };
 })();
