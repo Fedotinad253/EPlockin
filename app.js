@@ -1421,6 +1421,15 @@
       </div>
     ` : '';
 
+    const examNotesHtml = (p.examNotes && p.examNotes.length) ? `
+      <div class="problem-exam-notes">
+        <div class="problem-exam-notes-title">Заметки из конспекта и ловушки на зачёте</div>
+        <ul>
+          ${p.examNotes.map(n => `<li>${esc(n)}</li>`).join('')}
+        </ul>
+      </div>
+    ` : '';
+
     const stepsHtml = showSteps ? `
       <div class="problem-steps-card">
         <h3>Пошаговый разбор ${v.isLecture ? '(пример из конспекта)' : '(текущий вариант)'}</h3>
@@ -1428,10 +1437,12 @@
           ${steps.map(st => `
             <li>
               <div class="problem-step-title">${esc(st.title)}</div>
+              ${st.explanation ? `<p class="problem-step-explanation">${esc(st.explanation)}</p>` : ''}
               <pre class="problem-step-formula">${esc(st.formula)}</pre>
             </li>
           `).join('')}
         </ol>
+        ${examNotesHtml}
       </div>
     ` : '';
 
