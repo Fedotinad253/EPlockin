@@ -173,9 +173,10 @@ window.EP_THEORY_PARTS.push(
             </li>
           </ol>
 
-          <h4>Входные и выходные характеристики БТ (ОЭ и ОБ)</h4>
+          <h4>Входные и выходные характеристики БТ (ОЭ, ОБ и ОК)</h4>
           <div class="th-diagram-single" data-diagram="bjt_ce_input_output" data-caption="Схема с общим эмиттером (ОЭ): входные I_б(U_бэ) и выходные I_к(U_кэ) характеристики с областями работы и гиперболой P_к.max"></div>
           <div class="th-diagram-single" data-diagram="bjt_cb_input_output" data-caption="Схема с общей базой (ОБ): входные I_э(U_бэ) и выходные I_к(U_кб) характеристики (обратите внимание на область насыщения при U_кб < 0)"></div>
+          <div class="th-diagram-single" data-diagram="bjt_cc_input_output" data-caption="Схема с общим коллектором (ОК): входные I_б(U_бк) с сильным сдвигом по U_эк (h₁₂К ≈ 1) и выходные I_э(U_эк) характеристики"></div>
         `
       },
       {

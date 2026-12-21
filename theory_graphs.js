@@ -856,6 +856,74 @@
           <text x="195" y="213" text-anchor="middle" font-size="9.5" fill="var(--text-soft, #64748b)">почти горизонтальны (слабый эффект Эрли)</text>
         </g>
       </svg>
+    `,
+
+    // 14. Входные и выходные характеристики БТ в схеме с общим коллектором (ОК)
+    bjt_cc_input_output: `
+      <svg viewBox="0 0 660 295" class="ep-svg" role="img" aria-label="Входные и выходные характеристики биполярного транзистора в схеме с общим коллектором">
+        <defs>
+          <marker id="tg-arr-cc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- LEFT: Input I_b(U_bk) for U_ek = const (strongly shifted right!) -->
+        <g transform="translate(8,8)">
+          <text x="148" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Входные ОК: I_б = f(U_бк)</text>
+          <line x1="40" y1="242" x2="282" y2="242" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-cc)"/>
+          <line x1="40" y1="242" x2="40" y2="34" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-cc)"/>
+          <text x="278" y="260" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">U_бк (В)</text>
+          <text x="48" y="44" font-size="11.5" font-weight="700" fill="currentColor">I_б (мкА)</text>
+          <text x="30" y="256" font-size="11" fill="currentColor">0</text>
+
+          <!-- U_ek = 2V -->
+          <path d="M 40 242 L 88 241 Q 100 236, 108 186 L 118 60" fill="none" stroke="var(--text-soft, #64748b)" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="108" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-soft, #64748b)">U_эк=2 В</text>
+
+          <!-- U_ek = 5V -->
+          <path d="M 40 242 L 154 241 Q 166 236, 174 186 L 184 60" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.6"/>
+          <text x="180" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">5 В</text>
+
+          <!-- U_ek = 8V -->
+          <path d="M 40 242 L 220 241 Q 232 236, 240 186 L 250 60" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.6"/>
+          <text x="248" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">8 В</text>
+
+          <!-- Shift arrow showing h12k ~ 1 -->
+          <line x1="115" y1="138" x2="176" y2="138" stroke="var(--warning, #d97706)" stroke-width="1.8" marker-end="url(#tg-arr-cc)"/>
+          <text x="148" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--warning, #d97706)">ΔU_бк ≈ ΔU_эк</text>
+          <text x="160" y="275" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warning, #d97706)">Сильный сдвиг вправо: h₁₂К ≈ 1!</text>
+        </g>
+
+        <!-- RIGHT: Output I_e(U_ek) for I_b = const -->
+        <g transform="translate(300,8)">
+          <text x="176" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Выходные ОК: I_э = f(U_эк) при I_б = const</text>
+          <line x1="40" y1="242" x2="346" y2="242" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-cc)"/>
+          <line x1="40" y1="242" x2="40" y2="34" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-cc)"/>
+          <text x="342" y="260" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">U_эк (В)</text>
+          <text x="48" y="44" font-size="11.5" font-weight="700" fill="currentColor">I_э (мА)</text>
+
+          <!-- Saturation zone -->
+          <rect x="40" y="46" width="34" height="196" fill="var(--warning-soft, #fffbeb)" fill-opacity="0.85"/>
+          <text x="57" y="275" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warning, #d97706)">Насыщение</text>
+
+          <!-- Cutoff zone -->
+          <rect x="40" y="229" width="258" height="13" fill="var(--danger-soft, #fef2f2)" fill-opacity="0.85"/>
+          <text x="168" y="239" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--danger, #dc2626)">Отсечка (I_б = 0, I_эк0)</text>
+
+          <!-- Family of curves -->
+          <path d="M 40 242 Q 54 196, 74 192 L 292 184 Q 308 182, 314 150" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2"/>
+          <path d="M 40 242 Q 56 150, 76 146 L 292 136 Q 308 134, 314 98" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.4"/>
+          <path d="M 40 242 Q 58 104, 78 98 L 292 86 Q 308 84, 314 48" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
+
+          <text x="262" y="180" font-size="9.5" fill="var(--primary, #2563eb)">I_б1</text>
+          <text x="262" y="132" font-size="9.5" fill="var(--primary, #2563eb)">I_б2</text>
+          <text x="262" y="82" font-size="9.5" fill="var(--primary, #2563eb)">I_б3</text>
+
+          <text x="178" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--success, #059669)">I_э = (β + 1)·I_б ≈ I_к</text>
+          <text x="178" y="210" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">По форме почти как выходные ОЭ</text>
+          <text x="314" y="275" text-anchor="middle" font-size="10" font-weight="700" fill="var(--danger, #dc2626)">U_эк.проб</text>
+        </g>
+      </svg>
     `
   });
 
@@ -961,6 +1029,12 @@
       { sym: 'Наклон = h₂₁Э (β)', tone: 'success', text: 'На линейном участке I_к = β·I_б + I_кэ0; при больших токах кривая загибается из-за насыщения и падения β.' },
       { sym: 'Насыщение (U_кэ < 1 В)', tone: 'warning', text: 'На графике обратной связи резкий подъём слева соответствует насыщению; в активной зоне кривые почти горизонтальны.' },
       { sym: 'Наклон = h₁₂Э', tone: 'danger', text: 'Очень малый наклон (10⁻⁴…10⁻³) показывает слабое влияние выходного напряжения U_кэ на вход U_бэ (эффект Эрли; в идеале h₁₂ = 0).' }
+    ],
+    bjt_cc_input_output: [
+      { sym: 'h₁₂К ≈ 1 (сдвиг)', tone: 'warning', text: 'Главное отличие входных ВАХ ОК: при росте U_эк кривые сильно сдвигаются вправо (ΔU_бк ≈ ΔU_эк), т. к. U_бк = U_эк + U_бэ (100% ООС по напряжению).' },
+      { sym: 'I_э = (β + 1)·I_б', tone: 'success', text: 'Выходные ВАХ ОК по форме почти совпадают с ОЭ, но по вертикали отложен ток эмиттера (h₂₁К = β + 1 — максимальный из всех 3 схем).' },
+      { sym: 'Насыщение (U_эк ≈ 0,2 В)', tone: 'warning', text: 'Крутая левая область — оба перехода открыты.' },
+      { sym: 'Отсечка (I_б = 0)', tone: 'danger', text: 'Нижняя граница: транзистор закрыт, течёт лишь ток утечки I_эк0.' }
     ]
   };
 })();
