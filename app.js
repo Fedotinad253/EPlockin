@@ -64,7 +64,7 @@
   }
 
   // ==================== APP RUNTIME STATE ====================
-  let activeTab = 'training'; // 'training' | 'tickets' | 'random' | 'problems'
+  let activeTab = 'home'; // 'home' | 'training' | 'tickets' | 'random' | 'problems'
   let session = null; // active quiz session or null
   let timerHandle = null;
   let activeProblemId = null;
@@ -271,9 +271,54 @@
   }
 
   // ==================== RENDERING ====================
+  const TRAINER_TABS = new Set(['training', 'tickets', 'random', 'problems']);
+
+  function setActiveTab(tab) {
+    clearTimer();
+    session = null;
+    activeProblemId = null;
+    activeTab = tab;
+    try {
+      const nextHash = tab === 'home' ? '' : `#${tab}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, '', nextHash || window.location.pathname);
+      }
+    } catch (_) {}
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   function updateNavTabs() {
-    document.querySelectorAll('.mode-tab').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === activeTab);
+    document.querySelectorAll('.mode-tab[data-tab]').forEach(btn => {
+      const tab = btn.dataset.tab;
+      const isActive = tab === 'home'
+        ? activeTab === 'home'
+        : (tab === 'training' && TRAINER_TABS.has(activeTab));
+      btn.classList.toggle('active', isActive);
+    });
+  }
+
+  function renderTrainerSubnav() {
+    const items = [
+      { id: 'training', label: 'Темы (140)' },
+      { id: 'tickets', label: 'Билеты (12)' },
+      { id: 'random', label: 'Случайные 20' },
+      { id: 'problems', label: 'Задачи (5)' }
+    ];
+    return `
+      <nav class="trainer-subnav" aria-label="Режимы тренажёра">
+        ${items.map(it => `
+          <button type="button" class="trainer-subtab${activeTab === it.id ? ' active' : ''}" data-subtab="${it.id}">
+            ${it.label}
+          </button>
+        `).join('')}
+      </nav>
+    `;
+  }
+
+  function bindTrainerSubnavEvents() {
+    document.querySelectorAll('.trainer-subtab[data-subtab]').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.subtab));
     });
   }
 
@@ -286,19 +331,195 @@
       return;
     }
 
+    if (activeTab === 'home') {
+      main.innerHTML = renderHome();
+      bindHomeEvents();
+      return;
+    }
+
+    const subnav = activeProblemId ? '' : renderTrainerSubnav();
     if (activeTab === 'training') {
-      main.innerHTML = renderTrainingHome();
+      main.innerHTML = subnav + renderTrainingHome();
+      bindTrainerSubnavEvents();
       bindTrainingHomeEvents();
     } else if (activeTab === 'tickets') {
-      main.innerHTML = renderTicketsHome();
+      main.innerHTML = subnav + renderTicketsHome();
+      bindTrainerSubnavEvents();
       bindTicketsHomeEvents();
     } else if (activeTab === 'problems') {
-      main.innerHTML = activeProblemId ? renderProblemDetail(activeProblemId) : renderProblemsHome();
+      main.innerHTML = subnav + (activeProblemId ? renderProblemDetail(activeProblemId) : renderProblemsHome());
+      bindTrainerSubnavEvents();
       bindProblemsEvents();
     } else {
-      main.innerHTML = renderRandomHome();
+      main.innerHTML = subnav + renderRandomHome();
+      bindTrainerSubnavEvents();
       bindRandomHomeEvents();
     }
+  }
+
+  // -------------------- MODE 0: MAIN HOME PAGE --------------------
+  function renderHome() {
+    const total = window.EP_QUESTIONS.length;
+    const baseEntries = Object.entries(store.progress)
+      .filter(([id]) => BASE_QUESTION_IDS.has(Number(id)))
+      .map(([, val]) => val);
+    const solvedCorrect = baseEntries.filter(e => e.status === 'correct').length;
+    const solvedTotal = baseEntries.length;
+    const accuracy = solvedTotal > 0 ? Math.round((solvedCorrect / solvedTotal) * 100) : 0;
+    const mistakesIds = Object.keys(store.progress).map(Number).filter(id => store.progress[id].status === 'wrong' && QUESTION_MAP[id]);
+    const passedTickets = window.EP_TICKETS.filter(t => store.tickets[t.id]?.passed).length;
+    const problemsCount = (window.EP_PROBLEMS || []).length;
+    const solvedProblems = (window.EP_PROBLEMS || []).filter(p => store.problemsSolved[p.id]?.solved).length;
+
+    return `
+      <section class="hub-hero">
+        <div class="hub-hero-text">
+          <span class="hub-kicker">Электронные приборы • БГУИР</span>
+          <h1 class="hub-title">Подготовка к зачёту по ЭП</h1>
+          <p class="hub-lead">Разбор реальных билетов с картинками, полный учебник с графиками и УГО, тренажёр по 140+80 вопросам и расчётные задачи.</p>
+        </div>
+        <div class="hub-hero-cta">
+          <a class="btn btn-primary" href="tickets.html">Открыть разбор билетов →</a>
+          <button class="btn" type="button" data-go-tab="training">Начать тренировку</button>
+        </div>
+      </section>
+
+      <div class="stats-strip hub-stats">
+        <div class="stat-card">
+          <span class="stat-label">База изучена</span>
+          <span class="stat-value ok">${solvedCorrect} / ${total}</span>
+          <span class="stat-hint">${Math.round((solvedCorrect / total) * 100)}% вопросов</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Точность</span>
+          <span class="stat-value">${solvedTotal ? accuracy + '%' : '—'}</span>
+          <span class="stat-hint">Отвечено: ${solvedTotal}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Билеты сданы</span>
+          <span class="stat-value">${passedTickets} / ${window.EP_TICKETS.length}</span>
+          <span class="stat-hint">Зачёт от ${PASS_MIN_SCORE}/20</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Задачи решены</span>
+          <span class="stat-value">${solvedProblems} / ${problemsCount}</span>
+          <span class="stat-hint">По конспекту лекций</span>
+        </div>
+      </div>
+
+      ${(mistakesIds.length || store.bookmarks.length) ? `
+        <div class="hub-quick-bar">
+          ${mistakesIds.length ? `<button class="btn btn-sm" id="homeMistakesBtn" type="button">Разобрать ошибки (${mistakesIds.length})</button>` : ''}
+          ${store.bookmarks.length ? `<button class="btn btn-sm" id="homeBookmarksBtn" type="button">Повторить избранное (${store.bookmarks.length})</button>` : ''}
+          <button class="btn btn-sm" id="homeNotesBtn" type="button">Быстрый конспект</button>
+        </div>
+      ` : ''}
+
+      <div class="hub-grid">
+        <a class="hub-card hub-card-featured" href="tickets.html">
+          <div class="hub-card-top">
+            <span class="hub-card-icon primary" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <span class="hub-card-badge primary">3 билета • 71 вопрос</span>
+          </div>
+          <h2>Разбор реальных билетов</h2>
+          <p>Все 3 реальных билета (фото гр. 450504 и 2 теста PDF) со схемами, 16 похожих вопросов и выжимка всей теории.</p>
+          <span class="hub-card-cta">Открыть разбор →</span>
+        </a>
+
+        <a class="hub-card" href="theory.html">
+          <div class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span class="hub-card-badge">12 частей + УГО</span>
+          </div>
+          <h2>Полный учебник теории</h2>
+          <p>Физика ПП, p–n-переход, диоды, ГОСТ-декодер, BJT, MOSFET, ОУ, графики ВАХ и справочник УГО.</p>
+          <span class="hub-card-cta">Читать учебник →</span>
+        </a>
+
+        <button class="hub-card" type="button" data-go-tab="training">
+          <div class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span class="hub-card-badge">140 + 80 вопр.</span>
+          </div>
+          <h2>Тренировка по темам</h2>
+          <p>6 тематических разделов, вопросы со схемами и сгенерированные задания по конспекту с разбором.</p>
+          <span class="hub-card-cta">Перейти к темам →</span>
+        </button>
+
+        <button class="hub-card" type="button" data-go-tab="tickets">
+          <div class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+            </span>
+            <span class="hub-card-badge">12 билетов</span>
+          </div>
+          <h2>Экзаменационные билеты</h2>
+          <p>Режим реального зачёта: 20 вопросов, таймер 20 минут и разбор ошибок после сдачи.</p>
+          <span class="hub-card-cta">Выбрать билет →</span>
+        </button>
+
+        <button class="hub-card" type="button" data-go-tab="random">
+          <div class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+            </span>
+            <span class="hub-card-badge">20 вопросов</span>
+          </div>
+          <h2>Случайные 20</h2>
+          <p>Быстрая проверка готовности по случайной выборке из всей базы с историей попыток.</p>
+          <span class="hub-card-cta">Запустить тест →</span>
+        </button>
+
+        <button class="hub-card" type="button" data-go-tab="problems">
+          <div class="hub-card-top">
+            <span class="hub-card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="16" y2="15"/></svg>
+            </span>
+            <span class="hub-card-badge">${problemsCount} задач</span>
+          </div>
+          <h2>Расчётные задачи</h2>
+          <p>Стабилитрон и каскады ОЭ по β и по ВАХ: схемы, проверка чисел и генератор вариантов.</p>
+          <span class="hub-card-cta">Решать задачи →</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function bindHomeEvents() {
+    document.querySelectorAll('[data-go-tab]').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.goTab));
+    });
+    document.getElementById('homeMistakesBtn')?.addEventListener('click', () => {
+      const ids = Object.keys(store.progress).map(Number).filter(id => store.progress[id].status === 'wrong' && QUESTION_MAP[id]);
+      if (!ids.length) return;
+      startSession({
+        mode: 'training',
+        title: 'Работа над ошибками',
+        subtitle: `Повтор ошибочных вопросов (${ids.length})`,
+        questions: ids.map(id => QUESTION_MAP[id]),
+        timed: false,
+        instantFeedback: true
+      });
+    });
+    document.getElementById('homeBookmarksBtn')?.addEventListener('click', () => {
+      const qs = store.bookmarks.map(id => QUESTION_MAP[id]).filter(Boolean);
+      if (!qs.length) return;
+      startSession({
+        mode: 'training',
+        title: 'Избранные вопросы',
+        subtitle: `Отмеченные вами вопросы (${qs.length})`,
+        questions: qs,
+        timed: false,
+        instantFeedback: true
+      });
+    });
+    document.getElementById('homeNotesBtn')?.addEventListener('click', () => openNotesModal(null));
   }
 
   // -------------------- MODE 1: TRAINING HOME --------------------
@@ -1647,24 +1868,10 @@
 
   // ==================== GLOBAL EVENTS ====================
   document.querySelectorAll('.mode-tab[data-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      clearTimer();
-      session = null;
-      activeProblemId = null;
-      activeTab = btn.dataset.tab;
-      render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    });
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
   });
 
-  document.getElementById('brandBtn').addEventListener('click', () => {
-    clearTimer();
-    session = null;
-    activeProblemId = null;
-    activeTab = 'training';
-    render();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  });
+  document.getElementById('brandBtn').addEventListener('click', () => setActiveTab('home'));
 
   document.getElementById('themeToggleBtn').addEventListener('click', () => {
     store.theme = store.theme === 'dark' ? 'light' : 'dark';
