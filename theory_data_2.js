@@ -200,6 +200,10 @@ window.EP_THEORY_PARTS.push(
             </tbody>
           </table>
 
+          <h4>Графики прямой передачи тока и обратной связи по напряжению (ОЭ)</h4>
+          <p>Помимо входных (<code>h₁₁</code>) и выходных (<code>h₂₂</code>) ВАХ, полное семейство характеристик БТ включает ещё два графика — они напрямую показывают смысл параметров <strong><code>h₂₁</code></strong> и <strong><code>h₁₂</code></strong>:</p>
+          <div class="th-diagram-single" data-diagram="bjt_transfer_feedback" data-caption="Слева: характеристика прямой передачи тока I_к(I_б) при U_кэ = const (наклон = h₂₁Э). Справа: характеристика обратной связи U_бэ(U_кэ) при I_б = const (наклон = h₁₂Э)"></div>
+
           <div class="th-diagram-single" data-diagram="bjt_loadline_classes" data-caption="Слева: нагрузочная прямая и рабочие точки классов A, AB, B, C. Справа: пошаговый графический расчёт h₂₁Э по выходным ВАХ (билет Q9!)"></div>
 
           <div class="th-callout th-callout-tip">

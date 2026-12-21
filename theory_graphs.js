@@ -784,6 +784,78 @@
           <text x="239" y="212" text-anchor="middle" font-size="9.5" fill="var(--text-soft, #64748b)">по одной кривой I_б = const</text>
         </g>
       </svg>
+    `,
+
+    // 13. Характеристика прямой передачи тока I_к(I_б) и обратной связи U_бэ(U_кэ) для ОЭ
+    bjt_transfer_feedback: `
+      <svg viewBox="0 0 660 295" class="ep-svg" role="img" aria-label="Характеристика прямой передачи тока и характеристика обратной связи по напряжению биполярного транзистора в схеме ОЭ">
+        <defs>
+          <marker id="tg-arr-tf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- LEFT: Forward current transfer I_k = f(I_b) -->
+        <g transform="translate(8,8)">
+          <text x="150" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">Прямой передачи тока: I_к = f(I_б)</text>
+          <line x1="44" y1="242" x2="286" y2="242" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-tf)"/>
+          <line x1="44" y1="242" x2="44" y2="34" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-tf)"/>
+          <text x="282" y="260" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">I_б (мкА)</text>
+          <text x="52" y="44" font-size="11.5" font-weight="700" fill="currentColor">I_к (мА)</text>
+          <text x="34" y="256" font-size="11" fill="currentColor">0</text>
+
+          <!-- Curve U_ke2 > U_ke1 (higher) -->
+          <path d="M 44 231 L 198 86 Q 232 58, 272 52" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.6"/>
+          <text x="228" y="46" font-size="10" font-weight="700" fill="var(--primary, #2563eb)">U_кэ2 &gt; U_кэ1</text>
+
+          <!-- Curve U_ke1 (lower) -->
+          <path d="M 44 234 L 204 114 Q 238 92, 272 86" fill="none" stroke="var(--text-soft, #64748b)" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="242" y="103" font-size="10" fill="var(--text-soft, #64748b)">U_кэ1</text>
+
+          <!-- I_ke0 point -->
+          <circle cx="44" cy="231" r="4" fill="var(--danger, #dc2626)"/>
+          <text x="52" y="226" font-size="10.5" font-weight="700" fill="var(--danger, #dc2626)">I_кэ0</text>
+
+          <!-- Slope triangle -> h21 -->
+          <polygon points="104,174 172,174 172,110" fill="var(--success-soft, #ecfdf5)" fill-opacity="0.75" stroke="var(--success, #059669)" stroke-width="1.8"/>
+          <text x="178" y="146" font-size="10.5" font-weight="800" fill="var(--success, #059669)">ΔI_к</text>
+          <text x="138" y="189" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--success, #059669)">ΔI_б</text>
+          <text x="148" y="206" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--success, #059669)">наклон = h₂₁Э (β)</text>
+
+          <!-- Saturation bend note -->
+          <text x="266" y="72" text-anchor="end" font-size="9.5" fill="var(--warning, #d97706)">загиб (насыщ.)</text>
+        </g>
+
+        <!-- RIGHT: Reverse voltage feedback U_be = f(U_ke) -->
+        <g transform="translate(322,8)">
+          <text x="162" y="16" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">Обратной связи: U_бэ = f(U_кэ)</text>
+          <line x1="44" y1="242" x2="318" y2="242" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-tf)"/>
+          <line x1="44" y1="242" x2="44" y2="34" stroke="currentColor" stroke-width="1.7" marker-end="url(#tg-arr-tf)"/>
+          <text x="314" y="260" text-anchor="end" font-size="11.5" font-weight="700" fill="currentColor">U_кэ (В)</text>
+          <text x="52" y="44" font-size="11.5" font-weight="700" fill="currentColor">U_бэ (В)</text>
+          <text x="34" y="256" font-size="11" fill="currentColor">0</text>
+
+          <!-- Saturation zone left -->
+          <rect x="44" y="48" width="38" height="194" fill="var(--warning-soft, #fffbeb)" fill-opacity="0.8"/>
+          <text x="63" y="274" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warning, #d97706)">Насыщение</text>
+
+          <!-- Curves for I_b1 < I_b2 < I_b3 (steep rise in sat, nearly flat in active!) -->
+          <path d="M 44 210 Q 54 176, 82 172 L 296 158" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2"/>
+          <path d="M 44 196 Q 54 140, 82 134 L 296 118" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.4"/>
+          <path d="M 44 180 Q 54 102, 82 94 L 296 78" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
+
+          <text x="298" y="162" font-size="9.5" fill="var(--primary, #2563eb)">I_б1</text>
+          <text x="298" y="122" font-size="9.5" fill="var(--primary, #2563eb)">I_б2</text>
+          <text x="298" y="82" font-size="9.5" fill="var(--primary, #2563eb)">I_б3</text>
+
+          <!-- Slope triangle -> h12 -->
+          <polygon points="134,130 256,130 256,121" fill="var(--danger-soft, #fef2f2)" fill-opacity="0.85" stroke="var(--danger, #dc2626)" stroke-width="1.6"/>
+          <text x="195" y="145" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--danger, #dc2626)">ΔU_кэ</text>
+          <text x="262" y="128" font-size="10.5" font-weight="800" fill="var(--danger, #dc2626)">ΔU_бэ</text>
+          <text x="195" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--danger, #dc2626)">наклон = h₁₂Э (10⁻⁴…10⁻³)</text>
+          <text x="195" y="213" text-anchor="middle" font-size="9.5" fill="var(--text-soft, #64748b)">почти горизонтальны (слабый эффект Эрли)</text>
+        </g>
+      </svg>
     `
   });
 
@@ -883,6 +955,12 @@
       { sym: 'h₁₂ = ΔU_бэ / ΔU_кэ', tone: 'warning', text: 'При I_б = const [безразм.]: горизонтальный срез между двумя входными кривыми (напр., U_кэ = 0 и 10 В).' },
       { sym: 'h₂₁ = ΔI_к / ΔI_б', tone: 'danger', text: 'При U_кэ = const [безразм.]: вертикальный срез через две соседние выходные кривые (перевести мА → мкА: ×1000).' },
       { sym: 'h₂₂ = ΔI_к / ΔU_кэ', tone: 'warning', text: 'При I_б = const [См / Ом⁻¹]: треугольник наклона на одной выходной кривой (перевести мА → А: ×10⁻³).' }
+    ],
+    bjt_transfer_feedback: [
+      { sym: 'I_кэ0 (I_б = 0)', tone: 'danger', text: 'Начальный ток утечки коллектора при разомкнутой базе — график прямой передачи начинается чуть выше нуля.' },
+      { sym: 'Наклон = h₂₁Э (β)', tone: 'success', text: 'На линейном участке I_к = β·I_б + I_кэ0; при больших токах кривая загибается из-за насыщения и падения β.' },
+      { sym: 'Насыщение (U_кэ < 1 В)', tone: 'warning', text: 'На графике обратной связи резкий подъём слева соответствует насыщению; в активной зоне кривые почти горизонтальны.' },
+      { sym: 'Наклон = h₁₂Э', tone: 'danger', text: 'Очень малый наклон (10⁻⁴…10⁻³) показывает слабое влияние выходного напряжения U_кэ на вход U_бэ (эффект Эрли; в идеале h₁₂ = 0).' }
     ]
   };
 })();
