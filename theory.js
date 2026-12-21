@@ -254,7 +254,23 @@
     `).join('');
 
     hydrateDiagrams(contentEl);
+    hydrateUgoCards(contentEl);
     enhanceTables(contentEl);
+  }
+
+  function hydrateUgoCards(root) {
+    root.querySelectorAll('.th-ugo-svg').forEach(el => {
+      const title = el.getAttribute('data-ugo-title') || 'УГО';
+      const svg = el.innerHTML;
+      const trigger = () => openZoom(svg, `УГО — ${title}`);
+      el.addEventListener('click', trigger);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
   }
 
   // ==================== GOST MARKING DECODER ====================
