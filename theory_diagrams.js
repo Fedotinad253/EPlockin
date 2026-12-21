@@ -572,5 +572,395 @@ window.EP_THEORY_DIAGRAMS = {
         <text x="58" y="179" text-anchor="middle" font-size="9.5" fill="var(--text-muted, #475569)">Почти не греется</text>
       </g>
     </svg>
+  `,
+
+  // 10. Билет 1, Q4: Коэффициент пульсаций (точные отрезки 1, 2, 3 с фото билета)
+  ticket_q4_ripple: `
+    <svg viewBox="0 0 560 220" class="ep-svg" role="img" aria-label="Осциллограмма с отрезками 1, 2, 3 для расчёта коэффициента пульсаций">
+      <defs>
+        <marker id="tq4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <!-- Axes -->
+      <line x1="48" y1="184" x2="510" y2="184" stroke="currentColor" stroke-width="2" marker-end="url(#tq4-arr)"/>
+      <line x1="48" y1="184" x2="48" y2="24" stroke="currentColor" stroke-width="2" marker-end="url(#tq4-arr)"/>
+      <text x="34" y="34" font-size="15" font-weight="700" font-style="italic" fill="currentColor">U</text>
+      <text x="518" y="188" font-size="15" font-weight="700" font-style="italic" fill="currentColor">t</text>
+
+      <!-- Average line U0 -->
+      <line x1="48" y1="90" x2="490" y2="90" stroke="var(--primary, #2563eb)" stroke-width="1.6" stroke-dasharray="7 5"/>
+      <text x="494" y="94" font-size="12" font-weight="700" fill="var(--primary, #2563eb)">U₀</text>
+
+      <!-- Peak line -->
+      <line x1="48" y1="56" x2="365" y2="56" stroke="var(--warning, #d97706)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <!-- Rectified + filtered curve -->
+      <path d="M 48 184 Q 82 56 122 56 Q 168 56 206 118 Q 246 56 286 56 Q 332 56 370 118 Q 410 56 450 56 Q 474 56 490 88"
+            fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+
+      <!-- Segment 1: peak Umax -->
+      <line x1="122" y1="184" x2="122" y2="58" stroke="var(--text-muted, #64748b)" stroke-width="2" marker-end="url(#tq4-arr)"/>
+      <circle cx="136" cy="144" r="11" fill="var(--surface-subtle, #f1f5f9)" stroke="currentColor" stroke-width="1.5"/>
+      <text x="136" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">1</text>
+
+      <!-- Segment 2: average U0 -->
+      <line x1="286" y1="184" x2="286" y2="92" stroke="var(--primary, #2563eb)" stroke-width="2.4" marker-end="url(#tq4-arr)"/>
+      <circle cx="302" cy="144" r="11" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary, #2563eb)" stroke-width="1.8"/>
+      <text x="302" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary, #2563eb)">2</text>
+
+      <!-- Segment 3: ripple amplitude Um1 -->
+      <line x1="252" y1="90" x2="252" y2="58" stroke="var(--success, #059669)" stroke-width="2.6" marker-start="url(#tq4-arr)" marker-end="url(#tq4-arr)"/>
+      <circle cx="234" cy="73" r="11" fill="var(--success-soft, #ecfdf5)" stroke="var(--success, #059669)" stroke-width="1.8"/>
+      <text x="234" y="77" text-anchor="middle" font-size="12" font-weight="800" fill="var(--success, #059669)">3</text>
+
+      <!-- Formula box -->
+      <rect x="336" y="130" width="194" height="44" rx="8" fill="var(--success-soft, #ecfdf5)" stroke="var(--success, #059669)" stroke-width="1.5"/>
+      <text x="433" y="149" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--success, #059669)">K_п = U_m1 / U₀ = 3 / 2</text>
+      <text x="433" y="166" text-anchor="middle" font-size="10.5" fill="currentColor">3 — пульсация, 2 — среднее</text>
+    </svg>
+  `,
+
+  // 11. Билет 1, Q9: Выходная ВАХ из билета с кругом при Uкэ = 11 В и шагом Iб = 2 мкА
+  ticket_q9_h21_vax: `
+    <svg viewBox="0 0 580 265" class="ep-svg" role="img" aria-label="Выходная ВАХ из билета №1 задание 9: расчёт h21 в области Uкэ = 11 В">
+      <defs>
+        <marker id="tq9-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <!-- Grid (x: 56..336 = 0..16V, 17.5px/V; y: 220..40 = 0..10mA, 18px/mA) -->
+      <g stroke="var(--border, #cbd5e1)" stroke-width="0.9">
+        <line x1="56" y1="220" x2="336" y2="220"/>
+        <line x1="56" y1="184" x2="336" y2="184"/>
+        <line x1="56" y1="148" x2="336" y2="148"/>
+        <line x1="56" y1="112" x2="336" y2="112"/>
+        <line x1="56" y1="76" x2="336" y2="76"/>
+        <line x1="56" y1="40" x2="336" y2="40"/>
+        <line x1="56" y1="40" x2="56" y2="220"/>
+        <line x1="126" y1="40" x2="126" y2="220"/>
+        <line x1="196" y1="40" x2="196" y2="220"/>
+        <line x1="266" y1="40" x2="266" y2="220"/>
+        <line x1="336" y1="40" x2="336" y2="220"/>
+      </g>
+      <!-- Axes -->
+      <line x1="56" y1="220" x2="352" y2="220" stroke="currentColor" stroke-width="2" marker-end="url(#tq9-arr)"/>
+      <line x1="56" y1="220" x2="56" y2="22" stroke="currentColor" stroke-width="2" marker-end="url(#tq9-arr)"/>
+      <text x="20" y="34" font-size="13" font-weight="700" fill="currentColor">I_к, мА</text>
+      <text x="342" y="242" font-size="13" font-weight="700" fill="currentColor">U_кэ, В</text>
+
+      <!-- Axis labels -->
+      <g font-size="11" fill="var(--text-muted, #64748b)" text-anchor="end">
+        <text x="49" y="224">0</text>
+        <text x="49" y="188">2</text>
+        <text x="49" y="152">4</text>
+        <text x="49" y="116">6</text>
+        <text x="49" y="80">8</text>
+        <text x="49" y="44">10</text>
+      </g>
+      <g font-size="11" fill="var(--text-muted, #64748b)" text-anchor="middle">
+        <text x="56" y="236">0</text>
+        <text x="126" y="236">4</text>
+        <text x="196" y="236">8</text>
+        <text x="266" y="236">12</text>
+        <text x="336" y="236">16</text>
+      </g>
+
+      <!-- Curves: Ib = 0, 2, 4, 6, 8, 10 uA (approx 1.2mA step at Uke=11V -> x=248.5) -->
+      <path d="M 56 220 Q 62 214 78 214 L 336 210" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M 56 220 Q 64 196 80 194 L 336 184" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M 56 220 Q 65 174 82 170 L 336 154" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M 56 220 Q 66 150 84 144 L 336 122" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
+      <path d="M 56 220 Q 67 124 86 118 L 336 90" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.2"/>
+      <path d="M 56 220 Q 68 98 88 90 L 336 58" fill="none" stroke="currentColor" stroke-width="1.8"/>
+
+      <!-- Curve labels -->
+      <g font-size="10.5" font-weight="600" fill="currentColor">
+        <text x="340" y="213">I_б = 0</text>
+        <text x="340" y="187">I_б = 2 мкА</text>
+        <text x="340" y="157">4 мкА</text>
+        <text x="340" y="125" fill="var(--primary, #2563eb)">6 мкА</text>
+        <text x="340" y="93" fill="var(--primary, #2563eb)">8 мкА</text>
+        <text x="340" y="61">10 мкА</text>
+      </g>
+
+      <!-- Vertical line Uke = 11 V (x = 56 + 11*17.5 = 248.5) -->
+      <line x1="248" y1="220" x2="248" y2="54" stroke="var(--danger, #dc2626)" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <text x="248" y="255" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--danger, #dc2626)">U_кэ = 11 В</text>
+
+      <!-- Highlighted circle from exam paper -->
+      <circle cx="248" cy="116" r="34" fill="var(--warning-soft, #fffbeb)" fill-opacity="0.35" stroke="var(--warning, #d97706)" stroke-width="2.2"/>
+      <!-- Delta Ik segment -->
+      <line x1="248" y1="130" x2="248" y2="100" stroke="var(--success, #059669)" stroke-width="3.2"/>
+      <circle cx="248" cy="130" r="3.5" fill="var(--success, #059669)"/>
+      <circle cx="248" cy="100" r="3.5" fill="var(--success, #059669)"/>
+
+      <!-- Calculation callout -->
+      <rect x="406" y="42" width="164" height="162" rx="10" fill="var(--surface-subtle, #f8fafc)" stroke="var(--primary-border, #93c5fd)" stroke-width="1.5"/>
+      <text x="488" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--primary, #2563eb)">Расчёт h₂₁</text>
+      <text x="488" y="86" text-anchor="middle" font-size="11.5" fill="currentColor">U_кэ = 11 В = const</text>
+      <text x="488" y="108" text-anchor="middle" font-size="11.5" fill="currentColor">ΔI_б = 8 − 6 = 2 мкА</text>
+      <text x="488" y="130" text-anchor="middle" font-size="11.5" fill="currentColor">ΔI_к ≈ 6,6 − 5,4 = 1,2 мА</text>
+      <text x="488" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger, #dc2626)">1,2 мА = 1200 мкА!</text>
+      <line x1="420" y1="162" x2="556" y2="162" stroke="var(--border, #cbd5e1)" stroke-width="1"/>
+      <text x="488" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="var(--success, #059669)">h₂₁ = 1200 / 2 = 600</text>
+      <text x="488" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success, #059669)">→ 500–750 (вар. 4)</text>
+    </svg>
+  `,
+
+  // 12. Билет 1, Q10: Нагрузочная прямая с точками 1..5 (точка 1 на Iб=0 — режим B)
+  ticket_q10_loadline: `
+    <svg viewBox="0 0 560 245" class="ep-svg" role="img" aria-label="Нагрузочная прямая БТ с точками 1, 2, 3, 4, 5: точка 1 соответствует режиму B">
+      <defs>
+        <marker id="tq10-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <!-- Axes -->
+      <line x1="54" y1="210" x2="344" y2="210" stroke="currentColor" stroke-width="2" marker-end="url(#tq10-arr)"/>
+      <line x1="54" y1="210" x2="54" y2="20" stroke="currentColor" stroke-width="2" marker-end="url(#tq10-arr)"/>
+      <text x="36" y="32" font-size="14" font-weight="700" fill="currentColor">I_к</text>
+      <text x="348" y="215" font-size="14" font-weight="700" fill="currentColor">U_кэ</text>
+      <text x="42" y="226" font-size="12" fill="var(--text-muted, #64748b)">0</text>
+
+      <!-- Saturation region shading -->
+      <rect x="55" y="34" width="24" height="175" fill="var(--danger-soft, #fef2f2)" fill-opacity="0.7"/>
+      <line x1="79" y1="210" x2="79" y2="195" stroke="var(--danger, #dc2626)" stroke-width="1.5"/>
+      <text x="86" y="226" font-size="11" font-weight="700" fill="var(--danger, #dc2626)">U_к.нас</text>
+
+      <!-- Output curves -->
+      <path d="M 54 210 Q 62 192 78 190 L 315 186" fill="none" stroke="var(--success, #059669)" stroke-width="2"/>
+      <path d="M 54 210 Q 64 156 80 152 L 315 144" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M 54 210 Q 66 116 82 110 L 315 100" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M 54 210 Q 68 78 84 72 L 315 62" fill="none" stroke="currentColor" stroke-width="1.6"/>
+
+      <text x="319" y="190" font-size="11" font-weight="800" fill="var(--success, #059669)">I_б = 0</text>
+      <text x="319" y="148" font-size="10.5" fill="currentColor">I_б1</text>
+      <text x="319" y="104" font-size="10.5" fill="currentColor">I_б2</text>
+      <text x="319" y="66" font-size="10.5" fill="currentColor">I_б3</text>
+
+      <!-- Load line from (54, 42) to (316, 210) -->
+      <line x1="54" y1="42" x2="316" y2="210" stroke="var(--primary, #2563eb)" stroke-width="2.5"/>
+
+      <!-- Points 5, 4, 3, 2, 1 -->
+      <!-- Point 5 (deep saturation) -->
+      <circle cx="62" cy="47" r="4.5" fill="var(--danger, #dc2626)"/>
+      <text x="66" y="38" font-size="12" font-weight="800" fill="var(--danger, #dc2626)">5</text>
+      <!-- Point 4 (saturation knee) -->
+      <circle cx="88" cy="64" r="4.5" fill="var(--danger, #dc2626)"/>
+      <text x="97" y="59" font-size="12" font-weight="800" fill="var(--danger, #dc2626)">4</text>
+      <!-- Point 3 -->
+      <circle cx="152" cy="105" r="4.5" fill="var(--primary, #2563eb)"/>
+      <text x="161" y="99" font-size="12" font-weight="800" fill="var(--primary, #2563eb)">3</text>
+      <!-- Point 2 (center = Class A) -->
+      <circle cx="216" cy="146" r="4.5" fill="var(--primary, #2563eb)"/>
+      <text x="225" y="140" font-size="12" font-weight="800" fill="var(--primary, #2563eb)">2</text>
+      <!-- Point 1 (on Ib=0 = Class B!) -->
+      <circle cx="280" cy="187" r="7" fill="var(--success-soft, #ecfdf5)" stroke="var(--success, #059669)" stroke-width="2.6"/>
+      <circle cx="280" cy="187" r="3" fill="var(--success, #059669)"/>
+      <text x="289" y="177" font-size="13" font-weight="800" fill="var(--success, #059669)">1 (Режим B!)</text>
+
+      <!-- Legend panel -->
+      <rect x="374" y="28" width="176" height="186" rx="10" fill="var(--surface-subtle, #f8fafc)" stroke="var(--border, #cbd5e1)" stroke-width="1.4"/>
+      <text x="462" y="50" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">Точки на прямой</text>
+      <text x="386" y="76" font-size="11.5" font-weight="800" fill="var(--success, #059669)">• Точка 1 → Режим B</text>
+      <text x="394" y="92" font-size="10.5" fill="var(--text-muted, #64748b)">(на I_б = 0, отсечка)</text>
+      <text x="386" y="114" font-size="11.5" font-weight="700" fill="var(--warning, #d97706)">• Между 1 и 2 → AB</text>
+      <text x="386" y="136" font-size="11.5" font-weight="700" fill="var(--primary, #2563eb)">• Точка 2 (2–3) → A</text>
+      <text x="386" y="158" font-size="11.5" font-weight="700" fill="var(--danger, #dc2626)">• Точки 4–5 → Насыщ.</text>
+      <text x="386" y="182" font-size="11.5" font-weight="700" fill="currentColor">• Правее 1 → Режим C</text>
+      <text x="394" y="198" font-size="10.5" fill="var(--text-muted, #64748b)">(глубокая отсечка)</text>
+    </svg>
+  `,
+
+  // 13. Билет 1, Q12: Схема двухполупериодного выпрямителя со средней точкой + Uвх, U1, U2
+  ticket_q12_rectifier: `
+    <svg viewBox="0 0 600 225" class="ep-svg" role="img" aria-label="Схема двухполупериодного выпрямителя со средней точкой W1, W2, 2 диода и формы Uвх, U1, U2">
+      <!-- Left: Center-tapped transformer rectifier -->
+      <g transform="translate(12,18)">
+        <text x="155" y="12" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Схема из билета (ср. точка + 2 диода)</text>
+        <!-- Primary -->
+        <circle cx="24" cy="54" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="24" cy="154" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="8" y="108" font-size="13" font-weight="700" fill="currentColor">U</text>
+        <path d="M 28 54 L 62 54 L 62 72 Q 74 78 62 86 Q 74 94 62 102 Q 74 110 62 118 Q 74 126 62 134 L 62 154 L 28 154" fill="none" stroke="currentColor" stroke-width="2"/>
+        <!-- Core -->
+        <line x1="78" y1="54" x2="78" y2="154" stroke="currentColor" stroke-width="2.2"/>
+        <line x1="85" y1="54" x2="85" y2="154" stroke="currentColor" stroke-width="2.2"/>
+        <!-- Secondary W1 & W2 -->
+        <path d="M 102 42 L 102 58 Q 90 64 102 72 Q 90 80 102 88 L 102 104 L 102 120 Q 90 126 102 134 Q 90 142 102 150 L 102 166" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="112" y="76" font-size="12" font-weight="700" fill="currentColor">W₁</text>
+        <text x="112" y="142" font-size="12" font-weight="700" fill="currentColor">W₂</text>
+        <!-- Top diode -->
+        <line x1="102" y1="42" x2="178" y2="42" stroke="currentColor" stroke-width="2"/>
+        <polygon points="178,30 202,42 178,54" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary, #2563eb)" stroke-width="2"/>
+        <line x1="202" y1="30" x2="202" y2="54" stroke="var(--primary, #2563eb)" stroke-width="2.4"/>
+        <line x1="202" y1="42" x2="264" y2="42" stroke="currentColor" stroke-width="2"/>
+        <!-- Bottom diode -->
+        <line x1="102" y1="166" x2="178" y2="166" stroke="currentColor" stroke-width="2"/>
+        <polygon points="178,154 202,166 178,178" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary, #2563eb)" stroke-width="2"/>
+        <line x1="202" y1="154" x2="202" y2="178" stroke="var(--primary, #2563eb)" stroke-width="2.4"/>
+        <line x1="202" y1="166" x2="264" y2="166" stroke="currentColor" stroke-width="2"/>
+        <!-- Common cathodes bus -->
+        <line x1="264" y1="42" x2="264" y2="166" stroke="currentColor" stroke-width="2"/>
+        <!-- Center tap to Rn -->
+        <circle cx="102" cy="104" r="3.5" fill="currentColor"/>
+        <line x1="102" y1="104" x2="174" y2="104" stroke="currentColor" stroke-width="2"/>
+        <rect x="174" y="92" width="54" height="24" rx="3" fill="var(--surface-subtle, #f8fafc)" stroke="currentColor" stroke-width="2"/>
+        <text x="201" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">R_н</text>
+        <line x1="228" y1="104" x2="264" y2="104" stroke="currentColor" stroke-width="2"/>
+        <circle cx="264" cy="104" r="3.5" fill="currentColor"/>
+      </g>
+
+      <!-- Right: 3 waveforms -->
+      <g transform="translate(328,16)">
+        <!-- Uвх -->
+        <text x="0" y="18" font-size="12" font-weight="700" fill="currentColor">U_вх</text>
+        <line x1="36" y1="30" x2="246" y2="30" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="36" y1="8" x2="36" y2="52" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M 36 30 Q 56 4 76 30 T 116 30 T 156 30 T 196 30 T 236 30" fill="none" stroke="var(--text-muted, #64748b)" stroke-width="2"/>
+
+        <!-- U1 -->
+        <text x="0" y="94" font-size="12" font-weight="700" fill="var(--warning, #d97706)">U₁</text>
+        <line x1="36" y1="112" x2="246" y2="112" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="36" y1="74" x2="36" y2="118" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M 36 112 Q 56 76 76 112 L 116 112 Q 136 76 156 112 L 196 112 Q 216 76 236 112" fill="none" stroke="var(--warning, #d97706)" stroke-width="2.2"/>
+        <text x="152" y="128" font-size="10" fill="var(--text-soft, #64748b)">(1 диод — паузы)</text>
+
+        <!-- U2 (CORRECT) -->
+        <rect x="-8" y="138" width="268" height="64" rx="8" fill="var(--success-soft, #ecfdf5)" stroke="var(--success, #059669)" stroke-width="1.6"/>
+        <text x="0" y="164" font-size="13" font-weight="800" fill="var(--success, #059669)">U₂ ✓</text>
+        <line x1="36" y1="184" x2="246" y2="184" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="36" y1="146" x2="36" y2="190" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M 36 184 Q 56 148 76 184 Q 96 148 116 184 Q 136 148 156 184 Q 176 148 196 184 Q 216 148 236 184" fill="none" stroke="var(--success, #059669)" stroke-width="2.6"/>
+        <text x="142" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--success, #059669)">2-полупериодный (без пауз, f_п = 2f)</text>
+      </g>
+    </svg>
+  `,
+
+  // 14. PDF Q5: Сравнение прямых ВАХ германия (кривая 1) и кремния (кривая 2)
+  ticket_pdf_si_ge_vax: `
+    <svg viewBox="0 0 500 220" class="ep-svg" role="img" aria-label="Сравнение прямых ВАХ диодов: кривая 1 — германий (0,3 В), кривая 2 — кремний (0,7 В)">
+      <defs>
+        <marker id="tge-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <!-- Axes -->
+      <line x1="56" y1="182" x2="340" y2="182" stroke="currentColor" stroke-width="2" marker-end="url(#tge-arr)"/>
+      <line x1="56" y1="182" x2="56" y2="20" stroke="currentColor" stroke-width="2" marker-end="url(#tge-arr)"/>
+      <text x="22" y="32" font-size="13" font-weight="700" fill="currentColor">I_пр</text>
+      <text x="346" y="187" font-size="13" font-weight="700" fill="currentColor">U_пр, В</text>
+
+      <!-- Curve 1: Ge (~0.3V) -->
+      <path d="M 56 182 Q 112 180 128 164 Q 144 134 156 34" fill="none" stroke="var(--warning, #d97706)" stroke-width="2.8"/>
+      <line x1="124" y1="182" x2="124" y2="168" stroke="var(--warning, #d97706)" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <text x="124" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warning, #d97706)">~0,3 В</text>
+      <circle cx="152" cy="64" r="11" fill="var(--warning-soft, #fffbeb)" stroke="var(--warning, #d97706)" stroke-width="1.8"/>
+      <text x="152" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="var(--warning, #d97706)">1</text>
+
+      <!-- Curve 2: Si (~0.7V) -->
+      <path d="M 56 182 Q 198 181 224 166 Q 244 134 258 34" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.8"/>
+      <line x1="220" y1="182" x2="220" y2="168" stroke="var(--primary, #2563eb)" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <text x="220" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary, #2563eb)">~0,7 В</text>
+      <circle cx="254" cy="64" r="11" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary, #2563eb)" stroke-width="1.8"/>
+      <text x="254" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary, #2563eb)">2</text>
+
+      <!-- Explanation card -->
+      <rect x="304" y="34" width="184" height="122" rx="10" fill="var(--surface-subtle, #f8fafc)" stroke="var(--border, #cbd5e1)" stroke-width="1.4"/>
+      <text x="396" y="56" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">Запомни правило</text>
+      <text x="318" y="82" font-size="11.5" font-weight="700" fill="var(--warning, #d97706)">1 — Германий (Ge)</text>
+      <text x="318" y="98" font-size="10.5" fill="var(--text-muted, #64748b)">ΔW = 0,72 эВ → U_отк ≈ 0,3 В</text>
+      <text x="318" y="124" font-size="11.5" font-weight="700" fill="var(--primary, #2563eb)">2 — Кремний (Si)</text>
+      <text x="318" y="140" font-size="10.5" fill="var(--text-muted, #64748b)">ΔW = 1,12 эВ → U_отк ≈ 0,7 В</text>
+    </svg>
+  `,
+
+  // 15. PDF Q19: Схема каскада ОЭ с фиксированным током базы и расчётом Rб = (E - Uбэ0)/Iб0
+  ticket_pdf_rb_circuit: `
+    <svg viewBox="0 0 540 230" class="ep-svg" role="img" aria-label="Схема каскада ОЭ с фиксированным током базы: Rб = (E - Uбэ0) / Iб0">
+      <!-- +E rail -->
+      <line x1="90" y1="30" x2="250" y2="30" stroke="var(--danger, #dc2626)" stroke-width="2.2"/>
+      <circle cx="170" cy="30" r="4" fill="var(--danger, #dc2626)"/>
+      <text x="170" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--danger, #dc2626)">+E (E_к)</text>
+
+      <!-- Rb branch -->
+      <line x1="110" y1="30" x2="110" y2="54" stroke="currentColor" stroke-width="2"/>
+      <rect x="98" y="54" width="24" height="54" rx="3" fill="var(--primary-soft, #eff6ff)" stroke="var(--primary, #2563eb)" stroke-width="2"/>
+      <text x="86" y="86" text-anchor="end" font-size="13" font-weight="800" fill="var(--primary, #2563eb)">R_б</text>
+      <line x1="110" y1="108" x2="110" y2="144" stroke="currentColor" stroke-width="2"/>
+      <line x1="110" y1="144" x2="178" y2="144" stroke="currentColor" stroke-width="2"/>
+      <text x="144" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary, #2563eb)">I_б0 →</text>
+
+      <!-- Rk branch -->
+      <line x1="222" y1="30" x2="222" y2="54" stroke="currentColor" stroke-width="2"/>
+      <rect x="210" y="54" width="24" height="54" rx="3" fill="var(--surface-subtle, #f8fafc)" stroke="currentColor" stroke-width="2"/>
+      <text x="244" y="86" font-size="13" font-weight="700" fill="currentColor">R_к</text>
+      <line x1="222" y1="108" x2="222" y2="126" stroke="currentColor" stroke-width="2"/>
+
+      <!-- NPN BJT -->
+      <circle cx="204" cy="144" r="28" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <line x1="192" y1="126" x2="192" y2="162" stroke="currentColor" stroke-width="3"/>
+      <line x1="178" y1="144" x2="192" y2="144" stroke="currentColor" stroke-width="2"/>
+      <!-- Collector -->
+      <line x1="192" y1="134" x2="222" y2="126" stroke="currentColor" stroke-width="2"/>
+      <!-- Emitter with arrow OUT -->
+      <line x1="192" y1="154" x2="222" y2="164" stroke="currentColor" stroke-width="2"/>
+      <polygon points="222,164 210,156 213,166" fill="currentColor"/>
+      <line x1="222" y1="164" x2="222" y2="194" stroke="currentColor" stroke-width="2"/>
+
+      <!-- Ground -->
+      <line x1="198" y1="194" x2="246" y2="194" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="208" y1="201" x2="236" y2="201" stroke="currentColor" stroke-width="1.8"/>
+      <line x1="216" y1="208" x2="228" y2="208" stroke="currentColor" stroke-width="1.5"/>
+
+      <!-- Ube0 indicator -->
+      <text x="150" y="178" font-size="11.5" font-weight="700" fill="var(--success, #059669)">U_бэ0 ≈ 0,7 В</text>
+
+      <!-- KVL formula box -->
+      <rect x="284" y="42" width="242" height="148" rx="10" fill="var(--surface-subtle, #f8fafc)" stroke="var(--primary-border, #93c5fd)" stroke-width="1.6"/>
+      <text x="405" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--primary, #2563eb)">2-й закон Кирхгофа для входа</text>
+      <text x="405" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">E = I_б0 · R_б + U_бэ0</text>
+      <line x1="306" y1="112" x2="504" y2="112" stroke="var(--border, #cbd5e1)" stroke-width="1"/>
+      <text x="405" y="142" text-anchor="middle" font-size="14.5" font-weight="800" fill="var(--success, #059669)">R_б = (E − U_бэ0) / I_б0</text>
+      <text x="405" y="170" text-anchor="middle" font-size="11" fill="var(--text-muted, #64748b)">Напряжение на R_б равно E − U_бэ0</text>
+    </svg>
+  `,
+
+  // 16. PDF Тест 2, Q4: УГО NPN транзистора (стрелка наружу) + соответствие ВАХ
+  ticket_pdf_npn_ugo: `
+    <svg viewBox="0 0 500 185" class="ep-svg" role="img" aria-label="УГО биполярного транзистора n-p-n (стрелка наружу) и p-n-p (стрелка внутрь)">
+      <!-- NPN (correct in PDF) -->
+      <rect x="16" y="16" width="222" height="154" rx="10" fill="var(--success-soft, #ecfdf5)" stroke="var(--success, #059669)" stroke-width="1.8"/>
+      <text x="127" y="38" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--success, #059669)">NPN (ответ в PDF: вар. 4) ✓</text>
+      <circle cx="127" cy="96" r="32" fill="none" stroke="currentColor" stroke-width="2"/>
+      <line x1="113" y1="76" x2="113" y2="116" stroke="currentColor" stroke-width="3.2"/>
+      <line x1="72" y1="96" x2="113" y2="96" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="113" y1="86" x2="147" y2="68" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="147" y1="68" x2="147" y2="52" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="113" y1="106" x2="147" y2="124" stroke="currentColor" stroke-width="2.2"/>
+      <polygon points="147,124 134,113 130,123" fill="var(--success, #059669)"/>
+      <line x1="147" y1="124" x2="147" y2="140" stroke="currentColor" stroke-width="2.2"/>
+      <text x="64" y="92" font-size="12" font-weight="700" fill="currentColor">Б</text>
+      <text x="156" y="66" font-size="12" font-weight="700" fill="currentColor">К</text>
+      <text x="156" y="136" font-size="12" font-weight="700" fill="var(--success, #059669)">Э</text>
+      <text x="127" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Стрелка НАРУЖУ • +U_кэ, +I_к</text>
+
+      <!-- PNP (for comparison) -->
+      <rect x="262" y="16" width="222" height="154" rx="10" fill="var(--surface-subtle, #f8fafc)" stroke="var(--border, #cbd5e1)" stroke-width="1.5"/>
+      <text x="373" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-muted, #64748b)">PNP (для сравнения)</text>
+      <circle cx="373" cy="96" r="32" fill="none" stroke="currentColor" stroke-width="2"/>
+      <line x1="359" y1="76" x2="359" y2="116" stroke="currentColor" stroke-width="3.2"/>
+      <line x1="318" y1="96" x2="359" y2="96" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="359" y1="86" x2="393" y2="68" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="393" y1="68" x2="393" y2="52" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="359" y1="106" x2="393" y2="124" stroke="currentColor" stroke-width="2.2"/>
+      <polygon points="362,107 375,118 379,108" fill="var(--primary, #2563eb)"/>
+      <line x1="393" y1="124" x2="393" y2="140" stroke="currentColor" stroke-width="2.2"/>
+      <text x="310" y="92" font-size="12" font-weight="700" fill="currentColor">Б</text>
+      <text x="402" y="66" font-size="12" font-weight="700" fill="currentColor">К</text>
+      <text x="402" y="136" font-size="12" font-weight="700" fill="var(--primary, #2563eb)">Э</text>
+      <text x="373" y="158" text-anchor="middle" font-size="11" fill="var(--text-muted, #64748b)">Стрелка ВНУТРЬ • −U_кэ, −I_к</text>
+    </svg>
   `
 };
