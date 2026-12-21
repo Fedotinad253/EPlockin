@@ -112,7 +112,10 @@
   // ==================== RENDER THEORY, DIAGRAMS & TABLES ====================
   const ALL_DIAGRAMS = Object.assign({}, window.EP_DIAGRAMS || {}, window.EP_THEORY_DIAGRAMS || {});
   const GRAPH_POINTS = window.EP_THEORY_GRAPH_POINTS || {};
-  const PARTS = window.EP_THEORY_PARTS || [];
+  const IS_TICKETS_PAGE = document.body?.dataset?.page === 'tickets';
+  const PARTS = IS_TICKETS_PAGE
+    ? (window.EP_TICKETS_PAGE_PARTS || [])
+    : (window.EP_THEORY_PARTS || []);
 
   function getSvgViewBoxWidth(svgStr) {
     const match = svgStr.match(/viewBox="([^"]+)"/);
@@ -560,7 +563,7 @@
       }
 
       if (!currentSec) {
-        if (mobileCurrent) mobileCurrent.textContent = 'Начало учебника';
+        if (mobileCurrent) mobileCurrent.textContent = document.body?.dataset?.startLabel || 'Начало учебника';
         if (activeSecId) tocSubMap.get(activeSecId)?.classList.remove('active');
         if (activePartId) tocPartMap.get(activePartId)?.classList.remove('active');
         activeSecId = null;
