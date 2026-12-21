@@ -176,51 +176,7 @@ window.EP_THEORY_DIAGRAMS = {
     </svg>
   `,
 
-  // 4. Полная ВАХ диода (прямая, обратная, пробой, реальная vs идеальная)
-  diode_vax_full: `
-    <svg viewBox="0 0 560 310" class="ep-svg" role="img" aria-label="Полная вольт-амперная характеристика полупроводникового диода">
-      <defs>
-        <marker id="td-arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
-        </marker>
-      </defs>
-      <!-- Axes -->
-      <line x1="30" y1="185" x2="530" y2="185" stroke="currentColor" stroke-width="1.8" marker-end="url(#td-arr4)"/>
-      <line x1="300" y1="295" x2="300" y2="20" stroke="currentColor" stroke-width="1.8" marker-end="url(#td-arr4)"/>
-      <text x="516" y="176" font-size="13" font-weight="700" fill="currentColor">+U_пр (В)</text>
-      <text x="34" y="176" font-size="13" font-weight="700" fill="currentColor">−U_обр (В)</text>
-      <text x="310" y="30" font-size="13" font-weight="700" fill="currentColor">+I_пр (мА)</text>
-      <text x="310" y="292" font-size="13" font-weight="700" fill="currentColor">−I_обр (мкА)</text>
-      <text x="288" y="200" font-size="12" fill="currentColor">0</text>
-
-      <!-- Ideal curve (dashed) -->
-      <path d="M 300 185 C 335 184, 352 178, 365 130 C 372 95, 378 55, 382 32" fill="none" stroke="var(--text-soft, #64748b)" stroke-width="1.6" stroke-dasharray="6 4"/>
-      <text x="355" y="46" font-size="10.5" fill="var(--text-soft, #64748b)">Теор. (идеальная)</text>
-
-      <!-- Real forward curve (Si) -->
-      <path d="M 300 185 C 350 184, 380 180, 405 150 C 425 124, 442 78, 456 32" fill="none" stroke="var(--primary, #2563eb)" stroke-width="2.8"/>
-      <text x="462" y="54" font-size="12" font-weight="700" fill="var(--primary, #2563eb)">Реальная (Si)</text>
-      <text x="462" y="70" font-size="10.5" fill="var(--text-muted, #475569)">сдвиг вправо из-за R_базы</text>
-
-      <!-- Threshold U_por -->
-      <line x1="392" y1="185" x2="392" y2="165" stroke="var(--success, #059669)" stroke-width="1.4" stroke-dasharray="3 3"/>
-      <text x="392" y="202" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--success, #059669)">U_пор</text>
-      <text x="392" y="216" text-anchor="middle" font-size="10" fill="var(--text-soft, #64748b)">Ge: ~0,3В • Si: ~0,7В</text>
-
-      <!-- Reverse branch -->
-      <path d="M 300 185 C 250 193, 180 198, 125 204 C 110 206, 102 214, 96 240 L 88 290" fill="none" stroke="var(--danger, #dc2626)" stroke-width="2.8"/>
-      <!-- Ideal reverse I0 -->
-      <line x1="300" y1="193" x2="120" y2="193" stroke="var(--text-soft, #64748b)" stroke-width="1.4" stroke-dasharray="5 4"/>
-      <text x="215" y="176" text-anchor="middle" font-size="11" fill="var(--text-soft, #64748b)">I₀ (ток насыщения)</text>
-      <text x="205" y="218" text-anchor="middle" font-size="11" fill="var(--danger, #dc2626)">Реальный I_обр &gt; I₀ (термогенерация + утечка)</text>
-
-      <!-- Breakdown U_prob -->
-      <line x1="106" y1="185" x2="106" y2="210" stroke="var(--danger, #dc2626)" stroke-width="1.4" stroke-dasharray="3 3"/>
-      <text x="106" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--danger, #dc2626)">U_проб</text>
-      <text x="148" y="262" font-size="11.5" font-weight="700" fill="var(--danger, #dc2626)">Область пробоя</text>
-      <text x="148" y="277" font-size="10.5" fill="var(--text-muted, #475569)">(рабочая зона стабилитрона)</text>
-    </svg>
-  `,
+  // 4. Полная ВАХ диода определена в theory_graphs.js (с точками U_пор, U_ном/I_ном, I₀, U_проб)
 
   // 5. Выпрямители и коэффициент пульсаций (покрывает билет Q4 и Q12!)
   rectifiers_waveforms: `
